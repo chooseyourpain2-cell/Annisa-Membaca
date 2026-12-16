@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annisa Membaca — Petualangan Belajar Membaca</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (DUOLINGO DARK DEFAULT + LIGHT MODE)
+       ========================================================================= */
+    :root {
+      --font-main: 'Nunito', 'Segoe UI Rounded', 'Quicksand', 'Comic Sans MS', system-ui, -apple-system, sans-serif;
+      --font-scale: 1;
+
+      --bg-main: #131f24;
+      --bg-surface: #1b2b33;
+      --bg-elevated: #22353f;
+      --border: #37464f;
+      --text-main: #ffffff;
+      --text-sub: #a0b4bf;
+
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --gold: #ffc800;
+      --gold-dark: #d99b00;
+      --orange: #ff9600;
+      --orange-dark: #cc7800;
+      --purple: #ce82ff;
+      --purple-dark: #a560e8;
+      --pink: #ff6b9d;
+      --pink-dark: #d9487b;
+      --teal: #00cd9c;
+      --teal-dark: #00a37c;
+      --red: #ff4b4b;
+      --red-dark: #d93636;
+      --locked: #37464f;
+      --locked-dark: #26333a;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    body.light-mode {
+      --bg-main: #f7fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #eef5f9;
+      --border: #dce5ec;
+      --text-main: #1f2937;
+      --text-sub: #5b6d7a;
+      --locked: #e5e7eb;
+      --locked-dark: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      font-family: var(--font-main);
+      background: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    /* Die-Cut Sticker Styling */
+    .annisa-sticker {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.28));
+    }
+    .annisa-sticker svg, .kawaii-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* =========================================================================
+       2. TACTILE 3D DUOLINGO BUTTONS & ANIMATIONS
+       ========================================================================= */
+    .duo-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #ffffff;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      white-space: nowrap;
+      min-height: 46px;
+    }
+    .duo-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: none !important; }
+    .duo-btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(0.4); }
+    .duo-btn.btn-sm { padding: 8px 13px; font-size: 0.82rem; border-radius: 13px; min-height: 38px; }
+    .duo-btn.btn-lg { padding: 15px 24px; font-size: 1.05rem; border-radius: 18px; min-height: 54px; }
+
+    .btn-green  { background: var(--green);  box-shadow: 0 5px 0 var(--green-dark); }
+    .btn-blue   { background: var(--blue);   box-shadow: 0 5px 0 var(--blue-dark); }
+    .btn-gold   { background: var(--gold);   box-shadow: 0 5px 0 var(--gold-dark); color: #3a2300; }
+    .btn-orange { background: var(--orange); box-shadow: 0 5px 0 var(--orange-dark); }
+    .btn-purple { background: var(--purple); box-shadow: 0 5px 0 var(--purple-dark); }
+    .btn-pink   { background: var(--pink);   box-shadow: 0 5px 0 var(--pink-dark); }
+    .btn-red    { background: var(--red);    box-shadow: 0 5px 0 var(--red-dark); }
+    .btn-ghost  {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+    }
+
+    @keyframes floatBounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-7px); } }
+    @keyframes nodePulse { 0%, 100% { box-shadow: 0 8px 0 var(--green-dark), 0 0 0 0 rgba(88, 204, 2, 0.55); } 50% { box-shadow: 0 8px 0 var(--green-dark), 0 0 0 12px rgba(88, 204, 2, 0); } }
+    @keyframes shakeLocked { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+    @keyframes chipPop { 0% { transform: scale(1); } 45% { transform: scale(1.16) translateY(-6px); } 100% { transform: scale(1.08) translateY(-2px); } }
+    @keyframes fallConfetti { to { transform: translateY(105dvh) rotate(540deg); opacity: 0; } }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1.25); } }
+    @keyframes petJump { 0%, 100% { transform: scale(1) rotate(0deg); } 35% { transform: scale(1.22) translateY(-10px) rotate(-6deg); } 70% { transform: scale(1.12) rotate(6deg); } }
+
+    .pet-hop { animation: petJump 0.55s ease; }
+
+    .audio-wave { display: inline-flex; align-items: center; gap: 3px; height: 16px; }
+    .audio-wave span { width: 3px; height: 12px; border-radius: 99px; background: currentColor; animation: wavePulse 0.7s ease-in-out infinite; }
+    .audio-wave span:nth-child(2) { animation-delay: 0.15s; }
+    .audio-wave span:nth-child(3) { animation-delay: 0.3s; }
+
+    /* =========================================================================
+       3. RESPONSIVE APP SHELL (3-COL DESKTOP >=900px / MOBILE <900px)
+       ========================================================================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 300px;
+      min-height: 100dvh;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .left-nav {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      padding: 20px 14px;
+      border-right: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-main);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--pink);
+    }
+    .brand-avatar-box { width: 50px; height: 50px; flex-shrink: 0; }
+
+    .nav-item {
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .nav-item:hover { background: var(--bg-surface); color: var(--text-main); }
+    .nav-item.active { background: rgba(28, 176, 246, 0.15); border-color: var(--blue); color: var(--blue); }
+    .nav-ico { font-size: 1.25rem; width: 26px; text-align: center; }
+
+    /* Mobile Top Status Bar */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-main);
+      border-bottom: 2px solid var(--border);
+      padding: 8px 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .status-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    .stat-pill.fire { color: var(--orange); }
+    .stat-pill.star { color: var(--gold); }
+    .stat-pill.time { color: var(--blue); font-variant-numeric: tabular-nums; }
+    .theme-mini-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      color: var(--text-main);
+      border-radius: 99px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .main-area { padding: 18px 18px 96px; min-width: 0; position: relative; }
+
+    .right-sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      padding: 20px 14px;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .stat-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+    }
+    .avatar-showcase { display: flex; align-items: center; gap: 12px; }
+    .avatar-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: var(--bg-elevated);
+      border: 2.5px solid var(--pink);
+      padding: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .daily-bar {
+      width: 100%;
+      height: 14px;
+      background: var(--bg-main);
+      border: 2px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .daily-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Mobile Fixed Floating Bottom Navigation */
+    .mobile-bottomnav {
+      display: none;
+      position: fixed;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 45;
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 6px;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .mob-nav-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      color: var(--text-sub);
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.64rem;
+      font-weight: 900;
+      cursor: pointer;
+      min-width: 52px;
+    }
+    .mob-nav-btn.active { background: rgba(28, 176, 246, 0.16); border-color: var(--blue); color: var(--blue); }
+    .mob-nav-btn .ico { font-size: 1.2rem; }
+
+    @media (max-width: 899px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .left-nav, .right-sidebar { display: none; }
+      .mobile-topbar, .mobile-bottomnav { display: flex; }
+      .main-area { padding: 14px 12px 96px; }
+    }
+
+    /* =========================================================================
+       4. S-CURVE LEARNING PATH (42 STAGES + 7 CHESTS)
+       ========================================================================= */
+    .path-container { max-width: 560px; margin: 0 auto; }
+
+    .unit-banner {
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin: 22px 0 28px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
+    }
+    .unit-banner:first-child { margin-top: 4px; }
+    .unit-banner h2 { margin: 2px 0 0; font-size: 1.1rem; font-weight: 900; }
+    .unit-kicker { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.92; }
+    .unit-guide-btn {
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .unit-nodes { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 8px 0 18px; }
+    .node-row { position: relative; width: 100%; display: flex; justify-content: center; align-items: center; min-height: 94px; }
+    .node-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+    .path-mascot {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      animation: gentleFloat 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .path-mascot.left { left: 4px; }
+    .path-mascot.right { right: 4px; }
+    .path-pet {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      cursor: pointer;
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+    .path-pet.left { left: 10px; }
+    .path-pet.right { right: 10px; }
+    @media (max-width: 440px) {
+      .path-mascot { width: 74px; height: 74px; }
+      .path-pet { width: 54px; height: 54px; }
+    }
+
+    .stage-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .stage-circle:active { transform: translateY(5px); box-shadow: none !important; }
+    .stage-circle.locked { background: var(--locked); box-shadow: 0 8px 0 var(--locked-dark); color: var(--text-sub); }
+    .stage-circle.active { background: var(--green); color: #ffffff; animation: nodePulse 2s infinite; }
+    .stage-circle.done { background: linear-gradient(180deg, #ffe047, var(--gold)); box-shadow: 0 8px 0 var(--gold-dark); color: #5c3a00; }
+    .stage-circle.shake { animation: shakeLocked 0.4s ease !important; }
+    .stage-circle .st-ico { font-size: 1.65rem; line-height: 1; font-weight: 900; }
+    .stage-circle .st-num { font-size: 0.7rem; font-weight: 900; margin-top: 2px; opacity: 0.92; }
+
+    .stage-label {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-align: center;
+      max-width: 175px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-label.locked-lbl { color: var(--text-sub); }
+    .stage-label.done-lbl { border-color: var(--gold); color: var(--gold); }
+
+    .start-bubble {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-surface);
+      color: var(--green);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      animation: floatBounce 1.5s ease-in-out infinite;
+      z-index: 4;
+    }
+    .start-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: var(--bg-surface);
+      border-right: 2.5px solid var(--border);
+      border-bottom: 2.5px solid var(--border);
+    }
+
+    .chest-btn {
+      width: 82px;
+      height: 74px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease;
+    }
+    .chest-btn:hover { transform: scale(1.08); }
+    .chest-btn.ready { animation: gentleFloat 1.2s ease-in-out infinite; }
+    .chest-btn.shake { animation: shakeLocked 0.4s ease; }
+
+    .jump-active-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      z-index: 35;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--blue);
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 900px) { .jump-active-fab { right: 320px; bottom: 24px; } }
+
+    /* =========================================================================
+       5. FULL-SCREEN READING LESSON OVERLAY (100% SLIDE EJAAN)
+       ========================================================================= */
+    .lesson-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-main);
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .lesson-screen.open { display: flex; }
+
+    .lesson-topbar {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .lesson-prog-track {
+      flex: 1;
+      min-width: 90px;
+      height: 15px;
+      background: var(--bg-main);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .lesson-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), #89e219);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .watch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .voice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(88, 204, 2, 0.14);
+      border: 2px solid var(--green);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .voice-badge.fallback { background: rgba(28, 176, 246, 0.14); border-color: var(--blue); color: var(--blue); }
+
+    .lesson-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      gap: 10px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .slide-meta-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .lesson-mascot-box { width: 64px; height: 64px; flex-shrink: 0; }
+    .slide-pill {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    .slide-pill.gold { border-color: var(--gold); color: var(--gold); }
+
+    .slide-stage-row {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .slide-arrow-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background: var(--blue);
+      box-shadow: 0 6px 0 var(--blue-dark);
+      color: #ffffff;
+      font-size: 1.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-arrow-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+    .slide-arrow-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .slide-arrow-btn.finish-arrow { background: var(--gold); box-shadow: 0 6px 0 var(--gold-dark); color: #3a2300; }
+
+    .big-read-card {
+      flex: 1;
+      max-width: 680px;
+      height: 100%;
+      max-height: 360px;
+      min-height: 170px;
+      background: var(--bg-surface);
+      border: 4px solid var(--border);
+      border-radius: 30px;
+      box-shadow: 0 10px 0 rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 20px;
+      gap: 14px;
+      position: relative;
+    }
+
+    .main-word-display {
+      font-size: calc(clamp(3rem, 9vw, 5.8rem) * var(--font-scale));
+      font-weight: 900;
+      line-height: 1.05;
+      text-align: center;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+    .main-word-display.med  { font-size: calc(clamp(2.3rem, 6.8vw, 4.2rem) * var(--font-scale)); }
+    .main-word-display.long { font-size: calc(clamp(1.7rem, 4.8vw, 3rem) * var(--font-scale)); }
+
+    .syl-chips-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; }
+    .word-gap { width: 18px; display: inline-block; }
+
+    .syl-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border-radius: 18px;
+      font-size: calc(clamp(1.6rem, 4.5vw, 2.5rem) * var(--font-scale));
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      cursor: pointer;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.12s ease;
+    }
+    .syl-chip.c0 { background: #1cb0f6; box-shadow: 0 5px 0 #1484ba; }
+    .syl-chip.c1 { background: #ff9600; box-shadow: 0 5px 0 #c97500; }
+    .syl-chip.c2 { background: #58cc02; box-shadow: 0 5px 0 #429901; }
+    .syl-chip.c3 { background: #ce82ff; box-shadow: 0 5px 0 #9c51d4; }
+    .syl-chip.lit {
+      background: var(--gold) !important;
+      color: #2d1b00 !important;
+      box-shadow: 0 5px 0 var(--gold-dark), 0 0 22px rgba(255, 200, 0, 0.72) !important;
+      animation: chipPop 0.34s ease forwards;
+    }
+
+    .audio-loading-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--blue);
+      background: rgba(28, 176, 246, 0.12);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .audio-loading-bar.show { display: inline-flex; }
+
+    .lesson-actions-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    .lesson-footer {
+      border-top: 2px solid var(--border);
+      background: var(--bg-surface);
+      padding: 10px 16px;
+      flex-shrink: 0;
+    }
+    .lesson-footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .slide-arrow-btn { width: 52px; height: 52px; font-size: 1.45rem; }
+      .big-read-card { padding: 12px 10px; border-radius: 22px; }
+      .lesson-topbar { padding: 8px 10px; gap: 6px; }
+      .lesson-footer { padding: 8px 10px; }
+      .word-gap { width: 12px; }
+      .lesson-mascot-box { width: 52px; height: 52px; }
+    }
+
+    /* =========================================================================
+       6. STIKER ANNISA, TOKO IKON, KOLEKSIKU & ORANG TUA
+       ========================================================================= */
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .cat-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      color: var(--text-sub);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--blue); border-color: var(--blue-dark); color: #ffffff; }
+
+    .drop-zone {
+      border: 2.5px dashed var(--pink);
+      background: rgba(255, 107, 157, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .drop-zone.dragover { background: rgba(255, 107, 157, 0.22); transform: scale(1.01); }
+
+    .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 12px; }
+    .icon-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .icon-card:hover { transform: translateY(-3px); }
+    .icon-card.owned { border-color: var(--green); }
+    .icon-card.equipped { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 200, 0, 0.35); }
+
+    .rarity-tag { font-size: 0.66rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 9px; border-radius: 99px; }
+    .r-biasa      { background: #334155; color: #e2e8f0; }
+    .r-langka     { background: #0284c7; color: #ffffff; }
+    .r-epik       { background: #9333ea; color: #ffffff; }
+    .r-legendaris { background: linear-gradient(90deg, #f59e0b, #fde047); color: #422006; }
+
+    .icon-svg-box { width: 94px; height: 94px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .icon-name { font-weight: 900; font-size: 0.9rem; }
+    .icon-sub  { font-size: 0.74rem; color: var(--text-sub); font-weight: 700; line-height: 1.3; }
+    .icon-price { font-size: 0.8rem; font-weight: 900; color: var(--gold); }
+
+    .p-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       7. MODALS, TOAST, CONFETTI & PRINT A4
+       ========================================================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(0, 0, 0, 0.74);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide-jump-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 12px; }
+    .slide-jump-btn {
+      background: var(--bg-main);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .slide-jump-btn.passed { border-color: var(--green); }
+    .slide-jump-btn.cur { background: var(--blue); border-color: var(--blue-dark); color: #ffffff; }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 2.5px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      z-index: 220;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast-sticker { width: 42px; height: 42px; flex-shrink: 0; display: none; }
+    .toast-sticker.has-img { display: block; }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      z-index: 230;
+      pointer-events: none;
+      animation: fallConfetti 1.4s linear forwards;
+    }
+
+    #print-area { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 18px;
+        font-family: Arial, sans-serif;
+      }
+      #print-area table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 11px; }
+      #print-area th { background: #e5e7eb !important; color: #111827 !important; border: 1px solid #9ca3af; padding: 6px 8px; text-align: left; }
+      #print-area td { border: 1px solid #d1d5db; padding: 5px 8px; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GLOBAL SVG DEFS (DIE-CUT VINYL STICKER FILTER & GRADIENTS) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="stickerCut" x="-18%" y="-18%" width="136%" height="136%">
+        <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="4.5" />
+        <feFlood flood-color="#ffffff" flood-opacity="1" result="WHITE" />
+        <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE" />
+        <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.28" result="SHADOW" />
+        <feMerge>
+          <feMergeNode in="SHADOW" />
+          <feMergeNode in="OUTLINE" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <radialGradient id="skinGrad" cx="45%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#ffe5d4" />
+        <stop offset="70%" stop-color="#ffd0b3" />
+        <stop offset="100%" stop-color="#f2b291" />
+      </radialGradient>
+      <linearGradient id="pinkHijabGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f9a8c9" />
+        <stop offset="55%" stop-color="#ec7ea5" />
+        <stop offset="100%" stop-color="#d45d87" />
+      </linearGradient>
+      <linearGradient id="maroonHijabGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8b4260" />
+        <stop offset="60%" stop-color="#692c46" />
+        <stop offset="100%" stop-color="#4e1f33" />
+      </linearGradient>
+      <linearGradient id="roseDressGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e58d82" />
+        <stop offset="100%" stop-color="#c4635c" />
+      </linearGradient>
+      <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5d3322" />
+        <stop offset="100%" stop-color="#351a10" />
+      </linearGradient>
+      <linearGradient id="goldStarGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff07c" />
+        <stop offset="50%" stop-color="#ffc800" />
+        <stop offset="100%" stop-color="#e08e00" />
+      </linearGradient>
+      <linearGradient id="terracottaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e28c74" />
+        <stop offset="100%" stop-color="#be6651" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- MOBILE TOP STATUS BAR -->
+  <header class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:6px;font-weight:900;color:var(--pink);">
+      <div id="mob-brand-avatar" style="width:34px;height:34px;"></div>
+      <span id="mob-child-name" style="font-size:0.9rem;">Annisa</span>
+    </div>
+    <div class="status-row">
+      <span class="stat-pill star">⭐ <span id="mob-stars">0</span></span>
+      <span class="stat-pill fire">🔥 <span id="mob-streak">1</span></span>
+      <span class="stat-pill time">⏱️ <span id="mob-time">00:00</span></span>
+      <button class="theme-mini-btn" onclick="toggleThemeQuick()" title="Ganti Tema">🌗</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN APP SHELL -->
+  <div class="app-shell">
+    <!-- LEFT NAVIGATION (DESKTOP) -->
+    <aside class="left-nav">
+      <div class="brand-logo">
+        <div id="brand-avatar-slot" class="brand-avatar-box"></div>
+        <span>Annisa<br/>Membaca</span>
+      </div>
+      <button class="nav-item active" data-tab="path" onclick="switchTab('path')"><span class="nav-ico">🗺️</span> Peta Belajar</button>
+      <button class="nav-item" data-tab="shop" onclick="switchTab('shop')"><span class="nav-ico">🛍️</span> Toko Ikon</button>
+      <button class="nav-item" data-tab="collection" onclick="switchTab('collection')"><span class="nav-ico">🏆</span> Koleksiku</button>
+      <button class="nav-item" data-tab="stickers" onclick="switchTab('stickers')"><span class="nav-ico">👗</span> Stiker Annisa</button>
+      <button class="nav-item" data-tab="parent" onclick="openParentGateOrTab()"><span class="nav-ico">⚙️</span> Orang Tua</button>
+    </aside>
+
+    <!-- CENTER VIEWPORT -->
+    <main class="main-area">
+      <section id="tab-path"></section>
+      <section id="tab-shop" style="display:none;"></section>
+      <section id="tab-collection" style="display:none;"></section>
+      <section id="tab-stickers" style="display:none;"></section>
+      <section id="tab-parent" style="display:none;"></section>
+    </main>
+
+    <!-- RIGHT SIDEBAR (DESKTOP) -->
+    <aside class="right-sidebar">
+      <div class="stat-card">
+        <div class="status-row" style="justify-content:space-between;">
+          <span class="stat-pill fire">🔥 <span id="desk-streak">1</span> Hari</span>
+          <span class="stat-pill star">⭐ <span id="desk-stars">0</span></span>
+          <button class="theme-mini-btn" onclick="toggleThemeQuick()" title="Ganti Tema">🌗</button>
+        </div>
+        <div style="margin-top:12px;font-size:0.84rem;font-weight:900;color:var(--text-sub);">
+          Progres Peta: <strong style="color:var(--green);"><span id="desk-done">0</span> / 42 Tahap</strong>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div style="font-size:0.74rem;font-weight:900;color:var(--text-sub);text-transform:uppercase;margin-bottom:10px;">Profil Pendamping</div>
+        <div class="avatar-showcase">
+          <div id="side-avatar" class="avatar-circle"></div>
+          <div>
+            <div id="side-child-name" style="font-size:1.05rem;font-weight:900;">Annisa</div>
+            <div id="side-avatar-name" style="font-size:0.78rem;color:var(--pink);font-weight:800;">Kelinci Pink Melambai</div>
+          </div>
+        </div>
+        <button class="duo-btn btn-pink btn-sm" style="width:100%;margin-top:10px;" onclick="switchTab('stickers')">👗 Ganti Pose / Upload PNG</button>
+      </div>
+
+      <div class="stat-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:0.88rem;">
+          <span>🎯 Target Harian</span>
+          <span style="color:var(--gold);"><span id="side-daily-stars">0</span> / 50 ⭐</span>
+        </div>
+        <div class="daily-bar"><div id="side-daily-fill" class="daily-fill" style="width:0%;"></div></div>
+        <div style="margin-top:10px;font-size:0.8rem;color:var(--text-sub);font-weight:800;">
+          ⏱️ Waktu hari ini: <strong id="side-today-time" style="color:var(--text-main);">00:00</strong>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div style="font-size:0.82rem;font-weight:900;margin-bottom:6px;">🇮🇩 Suara Logat Indonesia</div>
+        <div id="side-voice-badge" class="voice-badge" style="margin-bottom:8px;">🇮🇩 Suara Indonesia HD</div>
+        <div style="font-size:0.76rem;color:var(--text-sub);line-height:1.4;">
+          Klik-Only: Suara hanya berbunyi saat menekan <strong>Baca Kata</strong>, <strong>Eja Suku Kata</strong>, atau chip suku kata.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FLOATING JUMP TO ACTIVE STAGE -->
+  <button id="jump-fab" class="jump-active-fab" onclick="scrollToActiveStage()" title="Ke Tahap Aktif">⬇</button>
+
+  <!-- MOBILE FLOATING BOTTOM NAVIGATION -->
+  <nav class="mobile-bottomnav">
+    <button class="mob-nav-btn active" data-tab="path" onclick="switchTab('path')"><span class="ico">🗺️</span><span>Belajar</span></button>
+    <button class="mob-nav-btn" data-tab="shop" onclick="switchTab('shop')"><span class="ico">🛍️</span><span>Toko</span></button>
+    <button class="mob-nav-btn" data-tab="collection" onclick="switchTab('collection')"><span class="ico">🏆</span><span>Koleksi</span></button>
+    <button class="mob-nav-btn" data-tab="stickers" onclick="switchTab('stickers')"><span class="ico">👗</span><span>Stiker</span></button>
+    <button class="mob-nav-btn" data-tab="parent" onclick="openParentGateOrTab()"><span class="ico">⚙️</span><span>Ortu</span></button>
+  </nav>
+
+  <!-- FULL-SCREEN READING LESSON OVERLAY -->
+  <div id="lesson-screen" class="lesson-screen">
+    <header class="lesson-topbar">
+      <button class="duo-btn btn-ghost btn-sm" onclick="closeLesson()" title="Keluar ke Peta">✕</button>
+      <div class="lesson-prog-track"><div id="lesson-prog" class="lesson-prog-fill"></div></div>
+      <span id="lesson-voice-badge" class="voice-badge">🇮🇩 HD</span>
+      <span id="lesson-watch" class="watch-pill">⏱️ 00:00</span>
+      <button id="lesson-font-btn" class="duo-btn btn-ghost btn-sm" onclick="cycleFontScale()" title="Ukuran Huruf">🔍 A+</button>
+      <button class="duo-btn btn-ghost btn-sm" onclick="openSlideListModal()">📋 <span id="lesson-slide-counter">1/100</span></button>
+    </header>
+    <div id="lesson-body" class="lesson-body"></div>
+    <footer class="lesson-footer"><div id="lesson-footer-inner" class="lesson-footer-inner"></div></footer>
+  </div>
+
+  <!-- GENERIC MODAL -->
+  <div id="app-modal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div id="app-modal-card" class="modal-card"></div>
+  </div>
+
+  <!-- TOAST WITH ANNISA STICKER -->
+  <div id="toast" class="toast">
+    <div id="toast-sticker" class="toast-sticker"></div>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- PRINT A4 AREA -->
+  <div id="print-area"></div>
+
+  <script>
+    /* =========================================================================
+       1. 8 STUDIO-GRADE KAWAII DIE-CUT POSES OF KARAKTER ANNISA
+       ========================================================================= */
+    function annisaFaceBase(opts = {}) {
+      const cy = opts.cy || 114;
+      const eyeType = opts.eyes || 'happy';
+      const mouthType = opts.mouth || 'smile';
+      let eyesHtml = '';
+      if (eyeType === 'wink') {
+        eyesHtml = `
+          <ellipse cx="90" cy="${cy}" rx="9.5" ry="10.5" fill="#3a1e14"/>
+          <circle cx="93" cy="${cy - 3.5}" r="3.4" fill="#ffffff"/>
+          <circle cx="87.5" cy="${cy + 3.5}" r="1.5" fill="#ffffff"/>
+          <path d="M120,${cy + 1} Q131,${cy - 8} 142,${cy + 1}" fill="none" stroke="#5a3325" stroke-width="4" stroke-linecap="round"/>
+          <path d="M80,${cy - 17} Q90,${cy - 22} 100,${cy - 17}" fill="none" stroke="#5a3325" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M120,${cy - 16} Q131,${cy - 21} 142,${cy - 16}" fill="none" stroke="#5a3325" stroke-width="2.6" stroke-linecap="round"/>`;
+      } else if (eyeType === 'pout') {
+        eyesHtml = `
+          <ellipse cx="90" cy="${cy + 2}" rx="8.5" ry="9" fill="#ffffff" stroke="#5a3325" stroke-width="2.6"/>
+          <circle cx="93" cy="${cy + 2}" r="5.2" fill="#3a1e14"/><circle cx="94.5" cy="${cy}" r="1.8" fill="#ffffff"/>
+          <ellipse cx="130" cy="${cy + 2}" rx="8.5" ry="9" fill="#ffffff" stroke="#5a3325" stroke-width="2.6"/>
+          <circle cx="133" cy="${cy + 2}" r="5.2" fill="#3a1e14"/><circle cx="134.5" cy="${cy}" r="1.8" fill="#ffffff"/>
+          <path d="M77,${cy - 12} L101,${cy - 5} M143,${cy - 12} L119,${cy - 5}" stroke="#5a3325" stroke-width="3.8" stroke-linecap="round"/>`;
+      } else {
+        eyesHtml = `
+          <ellipse cx="90" cy="${cy}" rx="9.5" ry="10.5" fill="#3a1e14"/>
+          <circle cx="93" cy="${cy - 3.5}" r="3.4" fill="#ffffff"/>
+          <circle cx="87.5" cy="${cy + 3.5}" r="1.5" fill="#ffffff"/>
+          <ellipse cx="130" cy="${cy}" rx="9.5" ry="10.5" fill="#3a1e14"/>
+          <circle cx="133" cy="${cy - 3.5}" r="3.4" fill="#ffffff"/>
+          <circle cx="127.5" cy="${cy + 3.5}" r="1.5" fill="#ffffff"/>
+          <path d="M79,${cy - 16} Q90,${cy - 22} 100,${cy - 16}" fill="none" stroke="#5a3325" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M120,${cy - 16} Q130,${cy - 22} 141,${cy - 16}" fill="none" stroke="#5a3325" stroke-width="2.6" stroke-linecap="round"/>`;
+      }
+      let mouthHtml = '';
+      if (mouthType === 'pout') {
+        mouthHtml = `<ellipse cx="110" cy="${cy + 23}" rx="8" ry="5.5" fill="#f472b6" stroke="#5a3325" stroke-width="2.8"/>`;
+      } else if (mouthType === 'soft') {
+        mouthHtml = `<path d="M98,${cy + 20} Q110,${cy + 30} 122,${cy + 20}" fill="none" stroke="#5a3325" stroke-width="3.4" stroke-linecap="round"/>`;
+      } else {
+        mouthHtml = `<path d="M95,${cy + 17} Q110,${cy + 35} 125,${cy + 17} Z" fill="#e1566a" stroke="#5a3325" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M99,${cy + 18.5} L121,${cy + 18.5}" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>`;
+      }
+      return `
+        <ellipse cx="110" cy="${cy + 4}" rx="45" ry="42" fill="url(#skinGrad)" stroke="#5a3325" stroke-width="4.2"/>
+        <path d="M106,${cy + 9} Q110,${cy + 13} 114,${cy + 9}" fill="none" stroke="#c88367" stroke-width="2.6" stroke-linecap="round"/>
+        ${eyesHtml}
+        <ellipse cx="75" cy="${cy + 12}" rx="8" ry="4.5" fill="#fb7185" opacity="0.34"/>
+        <ellipse cx="145" cy="${cy + 12}" rx="8" ry="4.5" fill="#fb7185" opacity="0.34"/>
+        <path d="M70,${cy + 15} l3,-6 m4,6 l3,-6 m4,6 l3,-6" stroke="#f4657d" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M137,${cy + 15} l3,-6 m4,6 l3,-6 m4,6 l3,-6" stroke="#f4657d" stroke-width="2.2" stroke-linecap="round"/>
+        ${mouthHtml}
+      `;
+    }
+
+    const ANNISA_POSES = [
+      {
+        id: 'wave', name: 'Kelinci Pink Melambai', role: 'Sapaan Awal & Peta',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <ellipse cx="80" cy="40" rx="18" ry="34" transform="rotate(-14 80 40)" fill="#fff8ee" stroke="#5a3325" stroke-width="4.2"/>
+          <ellipse cx="81" cy="42" rx="9" ry="20" transform="rotate(-14 81 42)" fill="#fda4af"/>
+          <ellipse cx="140" cy="40" rx="18" ry="34" transform="rotate(14 140 40)" fill="#fff8ee" stroke="#5a3325" stroke-width="4.2"/>
+          <ellipse cx="139" cy="42" rx="9" ry="20" transform="rotate(14 139 42)" fill="#fda4af"/>
+          <path d="M56,82 Q110,46 164,82" fill="none" stroke="#fff8ee" stroke-width="15" stroke-linecap="round"/>
+          <path d="M52,102 C46,154 44,194 62,204 L158,204 C176,194 174,154 168,102 C164,62 56,62 52,102 Z" fill="url(#pinkHijabGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <path d="M54,174 L30,136" stroke="url(#terracottaGrad)" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="28" cy="126" r="14" fill="url(#skinGrad)" stroke="#5a3325" stroke-width="4"/>
+          <path d="M12,106 Q18,96 28,98 M18,96 Q24,88 32,90" fill="none" stroke="#5a3325" stroke-width="3.2" stroke-linecap="round"/>
+          ${annisaFaceBase({ cy: 112, eyes: 'happy', mouth: 'smile' })}
+          <path d="M74,88 Q96,68 124,78 Q104,76 84,92 Z" fill="url(#hairGrad)"/>
+        </g></svg>`
+      },
+      {
+        id: 'salute', name: 'Cepol Pita Hormat', role: 'Semangat & Kedip Mata',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <circle cx="162" cy="70" r="24" fill="url(#hairGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <path d="M144,44 Q162,28 170,54 Q148,58 144,44 Z" fill="#f472b6" stroke="#5a3325" stroke-width="3.5"/>
+          <circle cx="176" cy="56" r="6.5" fill="#ffffff" stroke="#5a3325" stroke-width="2.5"/><circle cx="176" cy="56" r="2.2" fill="#facc15"/>
+          <circle cx="185" cy="69" r="6.5" fill="#ffffff" stroke="#5a3325" stroke-width="2.5"/><circle cx="185" cy="69" r="2.2" fill="#facc15"/>
+          <path d="M58,154 Q110,140 162,154 L174,204 L46,204 Z" fill="#f8ede0" stroke="#5a3325" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M72,152 L68,202 M90,148 L88,202 M110,146 L110,202 M130,148 L132,202 M148,152 L152,202" stroke="#cca988" stroke-width="5"/>
+          <ellipse cx="101" cy="172" rx="11" ry="6" fill="#fff8ee" stroke="#5a3325" stroke-width="3"/>
+          <ellipse cx="119" cy="172" rx="11" ry="6" fill="#fff8ee" stroke="#5a3325" stroke-width="3"/>
+          <circle cx="108" cy="100" r="52" fill="url(#hairGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          ${annisaFaceBase({ cy: 108, eyes: 'wink', mouth: 'smile' })}
+          <path d="M64,96 Q102,60 152,96 Q124,74 102,84 Q82,76 64,96 Z" fill="url(#hairGrad)"/>
+          <path d="M54,160 L36,118 L68,86" fill="none" stroke="url(#skinGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,160 L36,118 L68,86" fill="none" stroke="#5a3325" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="40,50 45,64 59,69 45,74 40,88 35,74 21,69 35,64" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="3"/>
+        </g></svg>`
+      },
+      {
+        id: 'heart', name: 'Baju Lebah Finger-Heart', role: 'Pujian & Koleksiku',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <path d="M46,104 C38,154 36,196 58,206 L168,206 C188,188 182,134 170,90 C160,40 58,40 46,104 Z" fill="url(#hairGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <path d="M52,156 Q110,142 168,156 L176,204 L44,204 Z" fill="#fff9f0" stroke="#5a3325" stroke-width="4.2"/>
+          <polygon points="110,168 120,174 120,186 110,192 100,186 100,174" fill="#fdba74" opacity="0.85"/>
+          <ellipse cx="78" cy="182" rx="10" ry="7" fill="#facc15" stroke="#5a3325" stroke-width="2.5"/>
+          <line x1="78" y1="175" x2="78" y2="189" stroke="#5a3325" stroke-width="3"/>
+          <ellipse cx="144" cy="184" rx="10" ry="7" fill="#facc15" stroke="#5a3325" stroke-width="2.5"/>
+          <line x1="144" y1="177" x2="144" y2="191" stroke="#5a3325" stroke-width="3"/>
+          ${annisaFaceBase({ cy: 108, eyes: 'happy', mouth: 'smile' })}
+          <path d="M64,96 Q100,56 156,96 Q124,72 88,88 Z" fill="url(#hairGrad)"/>
+          <circle cx="44" cy="150" r="16" fill="url(#skinGrad)" stroke="#5a3325" stroke-width="4"/>
+          <path d="M44,102 C36,88 20,96 26,110 L44,128 L62,110 C68,96 52,88 44,102 Z" fill="#f43f5e" stroke="#5a3325" stroke-width="3.5"/>
+        </g></svg>`
+      },
+      {
+        id: 'jump', name: 'Hijab Maroon Lompat Ceria', role: 'Hadiah & Belanja Ikon',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <path d="M72,126 L148,126 L172,190 Q110,204 48,190 Z" fill="url(#roseDressGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <circle cx="76" cy="178" r="5" fill="#fef3c7"/><circle cx="110" cy="182" r="6" fill="#fef3c7"/><circle cx="144" cy="178" r="5" fill="#fef3c7"/>
+          <ellipse cx="68" cy="202" rx="15" ry="9" fill="#fbcfe8" stroke="#5a3325" stroke-width="3.8"/>
+          <ellipse cx="152" cy="198" rx="15" ry="9" fill="#fbcfe8" stroke="#5a3325" stroke-width="3.8"/>
+          <path d="M66,136 L34,98" stroke="url(#roseDressGrad)" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="30" cy="94" r="12" fill="url(#skinGrad)" stroke="#5a3325" stroke-width="3.8"/>
+          <path d="M154,136 L184,102" stroke="url(#roseDressGrad)" stroke-width="18" stroke-linecap="round"/>
+          <rect x="168" y="114" width="36" height="40" rx="7" fill="#7dd3fc" stroke="#5a3325" stroke-width="3.8"/>
+          <path d="M178,114 Q186,98 194,114" fill="none" stroke="#ffffff" stroke-width="4"/>
+          <path d="M58,86 C54,126 68,148 110,148 C152,148 166,126 162,86 C160,36 60,36 58,86 Z" fill="url(#maroonHijabGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <g transform="translate(0,-16) scale(0.88)" transform-origin="110 100">${annisaFaceBase({ cy: 102, eyes: 'happy', mouth: 'smile' })}</g>
+        </g></svg>`
+      },
+      {
+        id: 'pout', name: 'Kelinci Cemberut Imut', role: 'Saat Tahap Terkunci',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <ellipse cx="66" cy="52" rx="18" ry="32" transform="rotate(-48 66 52)" fill="#fff8ee" stroke="#5a3325" stroke-width="4.2"/>
+          <ellipse cx="144" cy="40" rx="18" ry="34" transform="rotate(14 144 40)" fill="#fff8ee" stroke="#5a3325" stroke-width="4.2"/>
+          <ellipse cx="143" cy="42" rx="9" ry="20" transform="rotate(14 143 42)" fill="#fda4af"/>
+          <path d="M24,88 C16,72 40,68 36,84 C32,96 18,100 28,112" fill="none" stroke="#5a3325" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M52,102 C46,154 44,194 62,204 L158,204 C176,194 174,154 168,102 C164,60 56,60 52,102 Z" fill="url(#pinkHijabGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <rect x="54" y="164" width="112" height="36" rx="18" fill="url(#terracottaGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          ${annisaFaceBase({ cy: 114, eyes: 'pout', mouth: 'pout' })}
+        </g></svg>`
+      },
+      {
+        id: 'read', name: 'Membaca Buku A B C', role: 'Pendamping Layar Belajar',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <ellipse cx="80" cy="36" rx="16" ry="30" transform="rotate(-12 80 36)" fill="#fff8ee" stroke="#5a3325" stroke-width="4"/>
+          <ellipse cx="140" cy="36" rx="16" ry="30" transform="rotate(12 140 36)" fill="#fff8ee" stroke="#5a3325" stroke-width="4"/>
+          <path d="M54,98 C48,146 48,186 64,200 L156,200 C172,186 172,146 166,98 C162,56 58,56 54,98 Z" fill="url(#pinkHijabGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          ${annisaFaceBase({ cy: 106, eyes: 'happy', mouth: 'soft' })}
+          <path d="M38,150 L110,164 L182,150 L174,206 L110,214 L46,206 Z" fill="#38bdf8" stroke="#5a3325" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M48,154 L110,168 L172,154 L166,198 L110,206 L54,198 Z" fill="#ffffff"/>
+          <text x="80" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#e11d48">A B</text>
+          <text x="140" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#1cb0f6">C</text>
+        </g></svg>`
+      },
+      {
+        id: 'teach', name: 'Guru Kecil Mengeja', role: 'Saat Klik Eja Suku Kata',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <circle cx="158" cy="68" r="22" fill="url(#hairGrad)" stroke="#5a3325" stroke-width="4"/>
+          <path d="M142,44 Q160,30 164,54 Z" fill="#f472b6" stroke="#5a3325" stroke-width="3.2"/>
+          <path d="M58,154 Q110,140 162,154 L170,204 L50,204 Z" fill="#f8ede0" stroke="#5a3325" stroke-width="4.2"/>
+          <circle cx="108" cy="100" r="50" fill="url(#hairGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          ${annisaFaceBase({ cy: 108, eyes: 'happy', mouth: 'smile' })}
+          <line x1="52" y1="168" x2="22" y2="74" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+          <polygon points="22,48 27,62 41,66 27,71 22,85 17,71 3,66 17,62" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="3"/>
+          <circle cx="52" cy="168" r="13" fill="url(#skinGrad)" stroke="#5a3325" stroke-width="3.8"/>
+        </g></svg>`
+      },
+      {
+        id: 'trophy', name: 'Juara Bintang Emas', role: 'Perayaan Selesai Tahap',
+        svg: `<svg class="kawaii-svg" viewBox="0 0 220 220"><g filter="url(#stickerCut)">
+          <path d="M58,86 C54,126 68,148 110,148 C152,148 166,126 162,86 C160,36 60,36 58,86 Z" fill="url(#maroonHijabGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <path d="M62,144 Q110,132 158,144 L170,204 L50,204 Z" fill="url(#roseDressGrad)" stroke="#5a3325" stroke-width="4.2"/>
+          <g transform="translate(0,-14) scale(0.88)" transform-origin="110 100">${annisaFaceBase({ cy: 102, eyes: 'happy', mouth: 'smile' })}</g>
+          <polygon points="110,134 123,160 152,164 131,184 136,212 110,198 84,212 89,184 68,164 97,160" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="4.2" stroke-linejoin="round"/>
+          <circle cx="101" cy="175" r="3.2" fill="#5a3325"/><circle cx="119" cy="175" r="3.2" fill="#5a3325"/>
+          <path d="M105,183 Q110,188 115,183" fill="none" stroke="#5a3325" stroke-width="2.6" stroke-linecap="round"/>
+        </g></svg>`
+      }
+    ];
+
+    function getAnnisaPoseHTML(poseId, extraClass = '') {
+      const customPng = state.customStickers && state.customStickers[poseId];
+      if (customPng) return `<img src="${customPng}" alt="Annisa" class="annisa-sticker ${extraClass}" />`;
+      const p = ANNISA_POSES.find(x => x.id === poseId) || ANNISA_POSES[0];
+      return `<div class="annisa-sticker ${extraClass}">${p.svg}</div>`;
+    }
+
+    /* =========================================================================
+       2. 32 KAWAII VINYL STICKER SHOP ICONS (4 KATEGORI x 8 IKON)
+       ========================================================================= */
+    function kEyes(x1, x2, y, r = 5) {
+      return `<circle cx="${x1}" cy="${y}" r="${r}" fill="#3a1e14"/><circle cx="${x1+1.6}" cy="${y-1.6}" r="${r*0.36}" fill="#fff"/>
+              <circle cx="${x2}" cy="${y}" r="${r}" fill="#3a1e14"/><circle cx="${x2+1.6}" cy="${y-1.6}" r="${r*0.36}" fill="#fff"/>
+              <ellipse cx="${x1-7}" cy="${y+7}" rx="5" ry="3" fill="#fb7185" opacity="0.55"/>
+              <ellipse cx="${x2+7}" cy="${y+7}" rx="5" ry="3" fill="#fb7185" opacity="0.55"/>
+              <path d="M${(x1+x2)/2-5},${y+7} Q${(x1+x2)/2},${y+13} ${(x1+x2)/2+5},${y+7}" fill="none" stroke="#5a3325" stroke-width="2.8" stroke-linecap="round"/>`;
+    }
+    const wKawaii = b => `<svg class="kawaii-svg" viewBox="0 0 160 160"><g filter="url(#stickerCut)">${b}</g></svg>`;
+
+    const ICON_CATALOG = [
+      // DINOSAURUS (8)
+      { id:'d1', name:'T-Rex Ceria', cat:'Dinosaurus', rarity:'Biasa', price:40, svg: wKawaii(`<path d="M46,112 L22,96 L40,124 Z" fill="#16a34a" stroke="#5a3325" stroke-width="4"/><ellipse cx="82" cy="102" rx="36" ry="30" fill="#4ade80" stroke="#5a3325" stroke-width="4"/><rect x="64" y="34" width="56" height="44" rx="20" fill="#22c55e" stroke="#5a3325" stroke-width="4"/>${kEyes(82,106,54)}<rect x="64" y="124" width="16" height="20" rx="7" fill="#16a34a" stroke="#5a3325" stroke-width="4"/><rect x="92" y="124" width="16" height="20" rx="7" fill="#16a34a" stroke="#5a3325" stroke-width="4"/>`) },
+      { id:'d2', name:'Triceratops', cat:'Dinosaurus', rarity:'Biasa', price:55, svg: wKawaii(`<circle cx="78" cy="70" r="42" fill="#2dd4bf" stroke="#5a3325" stroke-width="4"/><ellipse cx="86" cy="102" rx="38" ry="28" fill="#5eead4" stroke="#5a3325" stroke-width="4"/><polygon points="46,48 30,26 58,42" fill="#fef3c7" stroke="#5a3325" stroke-width="3.5"/><polygon points="110,48 126,26 98,42" fill="#fef3c7" stroke="#5a3325" stroke-width="3.5"/>${kEyes(68,94,74)}`) },
+      { id:'d3', name:'Brontosaurus', cat:'Dinosaurus', rarity:'Langka', price:75, svg: wKawaii(`<path d="M96,112 L96,42 Q96,22 116,24 L126,34 Q118,46 114,56 L114,112 Z" fill="#38bdf8" stroke="#5a3325" stroke-width="4"/><ellipse cx="72" cy="106" rx="40" ry="26" fill="#0ea5e9" stroke="#5a3325" stroke-width="4"/><circle cx="112" cy="36" r="4" fill="#3a1e14"/><rect x="48" y="122" width="16" height="20" rx="7" fill="#0284c7" stroke="#5a3325" stroke-width="4"/><rect x="86" y="122" width="16" height="20" rx="7" fill="#0284c7" stroke="#5a3325" stroke-width="4"/>`) },
+      { id:'d4', name:'Stegosaurus', cat:'Dinosaurus', rarity:'Langka', price:85, svg: wKawaii(`<polygon points="50,68 62,36 74,68" fill="#f43f5e" stroke="#5a3325" stroke-width="3.5"/><polygon points="72,64 84,30 96,64" fill="#facc15" stroke="#5a3325" stroke-width="3.5"/><polygon points="94,68 106,38 118,68" fill="#38bdf8" stroke="#5a3325" stroke-width="3.5"/><ellipse cx="82" cy="98" rx="44" ry="30" fill="#c084fc" stroke="#5a3325" stroke-width="4"/>${kEyes(76,102,94)}`) },
+      { id:'d5', name:'Pterodactyl', cat:'Dinosaurus', rarity:'Langka', price:95, svg: wKawaii(`<path d="M80,82 L18,46 L42,96 Z M80,82 L142,46 L118,96 Z" fill="#fb7185" stroke="#5a3325" stroke-width="4" stroke-linejoin="round"/><ellipse cx="80" cy="86" rx="22" ry="28" fill="#f43f5e" stroke="#5a3325" stroke-width="4"/><polygon points="80,34 64,66 96,66" fill="#fda4af" stroke="#5a3325" stroke-width="4"/>${kEyes(70,90,62,4)}`) },
+      { id:'d6', name:'Ankylosaurus', cat:'Dinosaurus', rarity:'Epik', price:120, svg: wKawaii(`<ellipse cx="82" cy="98" rx="48" ry="28" fill="#14b8a6" stroke="#5a3325" stroke-width="4"/><path d="M46,78 L58,58 L70,78 L82,56 L94,78 L106,58 L118,78" fill="none" stroke="#fde047" stroke-width="7" stroke-linejoin="round"/><circle cx="26" cy="104" r="12" fill="#f59e0b" stroke="#5a3325" stroke-width="4"/>${kEyes(78,104,98)}`) },
+      { id:'d7', name:'Telur Dino Menetas', cat:'Dinosaurus', rarity:'Epik', price:140, svg: wKawaii(`<circle cx="80" cy="58" r="30" fill="#4ade80" stroke="#5a3325" stroke-width="4"/>${kEyes(68,92,56,4.5)}<path d="M40,84 L56,70 L72,86 L88,70 L104,86 L120,80 C124,124 106,144 80,144 C54,144 36,124 40,84 Z" fill="#fef3c7" stroke="#5a3325" stroke-width="4" stroke-linejoin="round"/>`) },
+      { id:'d8', name:'Naga Dino Emas', cat:'Dinosaurus', rarity:'Legendaris', price:240, svg: wKawaii(`<path d="M44,86 A38,44 0 0,1 116,86 Z" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="4"/><ellipse cx="82" cy="102" rx="40" ry="30" fill="#f97316" stroke="#5a3325" stroke-width="4"/>${kEyes(72,96,94)}`) },
+      // HEWAN LUCU (8)
+      { id:'h1', name:'Kucing Persia', cat:'Hewan Lucu', rarity:'Biasa', price:45, svg: wKawaii(`<polygon points="40,68 46,26 74,52" fill="#fb923c" stroke="#5a3325" stroke-width="4"/><polygon points="120,68 114,26 86,52" fill="#fb923c" stroke="#5a3325" stroke-width="4"/><circle cx="80" cy="90" r="46" fill="#fb923c" stroke="#5a3325" stroke-width="4"/>${kEyes(64,96,84)}`) },
+      { id:'h2', name:'Kelinci Wortel', cat:'Hewan Lucu', rarity:'Biasa', price:35, svg: wKawaii(`<ellipse cx="60" cy="40" rx="14" ry="32" fill="#fff" stroke="#5a3325" stroke-width="4"/><ellipse cx="100" cy="40" rx="14" ry="32" fill="#fff" stroke="#5a3325" stroke-width="4"/><circle cx="80" cy="96" r="42" fill="#fff" stroke="#5a3325" stroke-width="4"/>${kEyes(64,96,90)}<polygon points="116,118 142,108 134,138" fill="#fb923c" stroke="#5a3325" stroke-width="3.5"/>`) },
+      { id:'h3', name:'Panda Bambu', cat:'Hewan Lucu', rarity:'Langka', price:70, svg: wKawaii(`<circle cx="46" cy="48" r="18" fill="#27272a" stroke="#5a3325" stroke-width="4"/><circle cx="114" cy="48" r="18" fill="#27272a" stroke="#5a3325" stroke-width="4"/><circle cx="80" cy="90" r="46" fill="#fff" stroke="#5a3325" stroke-width="4"/><ellipse cx="62" cy="84" rx="14" ry="16" fill="#27272a"/><ellipse cx="98" cy="84" rx="14" ry="16" fill="#27272a"/><circle cx="64" cy="82" r="4.5" fill="#fff"/><circle cx="96" cy="82" r="4.5" fill="#fff"/>`) },
+      { id:'h4', name:'Singa Mini', cat:'Hewan Lucu', rarity:'Epik', price:110, svg: wKawaii(`<circle cx="80" cy="88" r="52" fill="#d97706" stroke="#5a3325" stroke-width="4"/><circle cx="80" cy="88" r="36" fill="#fbbf24" stroke="#5a3325" stroke-width="3.5"/>${kEyes(66,94,84)}`) },
+      { id:'h5', name:'Gajah Biru', cat:'Hewan Lucu', rarity:'Langka', price:80, svg: wKawaii(`<ellipse cx="34" cy="86" rx="24" ry="34" fill="#7dd3fc" stroke="#5a3325" stroke-width="4"/><ellipse cx="126" cy="86" rx="24" ry="34" fill="#7dd3fc" stroke="#5a3325" stroke-width="4"/><circle cx="80" cy="86" r="40" fill="#38bdf8" stroke="#5a3325" stroke-width="4"/>${kEyes(64,96,80)}`) },
+      { id:'h6', name:'Penguin Syal', cat:'Hewan Lucu', rarity:'Biasa', price:50, svg: wKawaii(`<ellipse cx="80" cy="88" rx="40" ry="48" fill="#1e293b" stroke="#5a3325" stroke-width="4"/><ellipse cx="80" cy="96" rx="26" ry="34" fill="#ffffff"/>${kEyes(68,92,72,4)}<rect x="46" y="102" width="68" height="14" rx="6" fill="#ef4444" stroke="#5a3325" stroke-width="3"/>`) },
+      { id:'h7', name:'Lumba-Lumba', cat:'Hewan Lucu', rarity:'Epik', price:130, svg: wKawaii(`<path d="M30,108 Q56,36 116,60 Q134,70 138,84 Q116,88 108,100 Q76,120 30,108 Z" fill="#38bdf8" stroke="#5a3325" stroke-width="4" stroke-linejoin="round"/>${kEyes(98,118,74,4)}`) },
+      { id:'h8', name:'Burung Hantu Pelangi', cat:'Hewan Lucu', rarity:'Legendaris', price:190, svg: wKawaii(`<ellipse cx="80" cy="88" rx="42" ry="46" fill="#a855f7" stroke="#5a3325" stroke-width="4"/><circle cx="64" cy="76" r="16" fill="#fff" stroke="#5a3325" stroke-width="3"/><circle cx="96" cy="76" r="16" fill="#fff" stroke="#5a3325" stroke-width="3"/><circle cx="64" cy="76" r="7" fill="#3a1e14"/><circle cx="96" cy="76" r="7" fill="#3a1e14"/><polygon points="80,82 72,96 88,96" fill="#facc15" stroke="#5a3325" stroke-width="3"/>`) },
+      // BUAH-BUAHAN SEGAR (8)
+      { id:'b1', name:'Stroberi', cat:'Buah-Buahan', rarity:'Biasa', price:35, svg: wKawaii(`<path d="M80,140 C40,124 30,72 54,48 C70,38 90,38 106,48 C130,72 120,124 80,140 Z" fill="#f43f5e" stroke="#5a3325" stroke-width="4"/><path d="M54,48 L80,28 L106,48 L92,56 L80,42 L68,56 Z" fill="#22c55e" stroke="#5a3325" stroke-width="3.5"/>${kEyes(66,94,88)}`) },
+      { id:'b2', name:'Semangka', cat:'Buah-Buahan', rarity:'Langka', price:60, svg: wKawaii(`<path d="M22,86 A58,58 0 0,0 138,86 Z" fill="#16a34a" stroke="#5a3325" stroke-width="4"/><path d="M32,86 A48,48 0 0,0 128,86 Z" fill="#ef4444" stroke="#5a3325" stroke-width="3.5"/>${kEyes(64,96,104,4.5)}`) },
+      { id:'b3', name:'Nanas Kacamata', cat:'Buah-Buahan', rarity:'Langka', price:75, svg: wKawaii(`<path d="M80,58 L54,22 L74,38 L80,16 L86,38 L106,22 Z" fill="#22c55e" stroke="#5a3325" stroke-width="3.5"/><ellipse cx="80" cy="100" rx="38" ry="42" fill="#facc15" stroke="#5a3325" stroke-width="4"/><rect x="48" y="84" width="28" height="18" rx="6" fill="#0f172a"/><rect x="84" y="84" width="28" height="18" rx="6" fill="#0f172a"/><line x1="76" y1="92" x2="84" y2="92" stroke="#0f172a" stroke-width="4"/>`) },
+      { id:'b4', name:'Alpukat', cat:'Buah-Buahan', rarity:'Biasa', price:45, svg: wKawaii(`<path d="M80,26 C56,26 42,74 42,102 C42,130 58,142 80,142 C102,142 118,130 118,102 C118,74 104,26 80,26 Z" fill="#4ade80" stroke="#5a3325" stroke-width="4"/><ellipse cx="80" cy="96" rx="28" ry="34" fill="#dcfce7"/><circle cx="80" cy="108" r="18" fill="#92400e" stroke="#5a3325" stroke-width="3.5"/>${kEyes(68,92,72,4.2)}`) },
+      { id:'b5', name:'Mangga', cat:'Buah-Buahan', rarity:'Biasa', price:40, svg: wKawaii(`<path d="M90,38 C54,42 38,84 52,118 C64,144 106,138 116,100 C124,64 112,34 90,38 Z" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="4"/>${kEyes(68,94,88)}`) },
+      { id:'b6', name:'Anggur', cat:'Buah-Buahan', rarity:'Epik', price:95, svg: wKawaii(`<circle cx="60" cy="64" r="18" fill="#9333ea" stroke="#5a3325" stroke-width="3.5"/><circle cx="80" cy="64" r="18" fill="#a855f7" stroke="#5a3325" stroke-width="3.5"/><circle cx="100" cy="64" r="18" fill="#9333ea" stroke="#5a3325" stroke-width="3.5"/><circle cx="70" cy="90" r="18" fill="#a855f7" stroke="#5a3325" stroke-width="3.5"/><circle cx="90" cy="90" r="18" fill="#9333ea" stroke="#5a3325" stroke-width="3.5"/><circle cx="80" cy="116" r="18" fill="#a855f7" stroke="#5a3325" stroke-width="3.5"/>${kEyes(68,92,88,4)}`) },
+      { id:'b7', name:'Ceri Kembar', cat:'Buah-Buahan', rarity:'Biasa', price:30, svg: wKawaii(`<path d="M56,92 Q74,38 82,28 Q90,38 104,92" fill="none" stroke="#16a34a" stroke-width="5"/><circle cx="56" cy="108" r="24" fill="#ef4444" stroke="#5a3325" stroke-width="4"/><circle cx="104" cy="108" r="24" fill="#dc2626" stroke="#5a3325" stroke-width="4"/>${kEyes(48,64,106,3.5)}`) },
+      { id:'b8', name:'Durian Raja', cat:'Buah-Buahan', rarity:'Legendaris', price:160, svg: wKawaii(`<ellipse cx="80" cy="88" rx="44" ry="48" fill="#84cc16" stroke="#5a3325" stroke-width="4"/><polygon points="62,40 68,22 80,34 92,22 98,40" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="3.5"/>${kEyes(66,94,88)}`) },
+      // FANTASI & SPESIAL (8)
+      { id:'f1', name:'Unicorn Pelangi', cat:'Fantasi', rarity:'Legendaris', price:250, svg: wKawaii(`<polygon points="80,14 70,50 90,50" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="3.5"/><path d="M42,70 Q28,44 58,48" fill="none" stroke="#ec4899" stroke-width="12" stroke-linecap="round"/><circle cx="84" cy="88" r="38" fill="#fff" stroke="#5a3325" stroke-width="4"/>${kEyes(72,96,80)}`) },
+      { id:'f2', name:'Roket Luar Angkasa', cat:'Fantasi', rarity:'Epik', price:135, svg: wKawaii(`<path d="M80,20 C108,42 112,90 102,116 L58,116 C48,90 52,42 80,20 Z" fill="#f8fafc" stroke="#5a3325" stroke-width="4"/><circle cx="80" cy="78" r="16" fill="#38bdf8" stroke="#5a3325" stroke-width="3.5"/><polygon points="66,118 80,146 94,118" fill="#facc15" stroke="#5a3325" stroke-width="3.5"/>`) },
+      { id:'f3', name:'Mahkota Ratu', cat:'Fantasi', rarity:'Legendaris', price:220, svg: wKawaii(`<polygon points="26,118 20,54 58,82 80,38 102,82 140,54 134,118" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="4" stroke-linejoin="round"/><rect x="26" y="112" width="108" height="18" rx="6" fill="#d97706" stroke="#5a3325" stroke-width="4"/>`) },
+      { id:'f4', name:'Kastil Awan', cat:'Fantasi', rarity:'Epik', price:150, svg: wKawaii(`<path d="M24,116 A56,56 0 0,1 136,116" fill="none" stroke="#f43f5e" stroke-width="10"/><rect x="52" y="64" width="56" height="58" rx="6" fill="#fbcfe8" stroke="#5a3325" stroke-width="4"/><polygon points="48,64 80,32 112,64" fill="#a855f7" stroke="#5a3325" stroke-width="4"/>`) },
+      { id:'f5', name:'Peri Bintang', cat:'Fantasi', rarity:'Epik', price:125, svg: wKawaii(`<ellipse cx="48" cy="76" rx="26" ry="20" fill="#bae6fd" stroke="#5a3325" stroke-width="3.5"/><ellipse cx="112" cy="76" rx="26" ry="20" fill="#bae6fd" stroke="#5a3325" stroke-width="3.5"/><circle cx="80" cy="74" r="28" fill="url(#skinGrad)" stroke="#5a3325" stroke-width="4"/>${kEyes(68,92,74,4)}<polygon points="56,102 104,102 114,142 46,142" fill="#f472b6" stroke="#5a3325" stroke-width="4"/>`) },
+      { id:'f6', name:'Mobil Balap', cat:'Fantasi', rarity:'Langka', price:85, svg: wKawaii(`<rect x="24" y="76" width="112" height="36" rx="16" fill="#ef4444" stroke="#5a3325" stroke-width="4"/><path d="M46,76 L62,48 L104,48 L116,76 Z" fill="#38bdf8" stroke="#5a3325" stroke-width="4"/><circle cx="50" cy="116" r="14" fill="#1e293b" stroke="#5a3325" stroke-width="4"/><circle cx="110" cy="116" r="14" fill="#1e293b" stroke="#5a3325" stroke-width="4"/>`) },
+      { id:'f7', name:'Kereta Api', cat:'Fantasi', rarity:'Langka', price:90, svg: wKawaii(`<rect x="30" y="64" width="100" height="52" rx="12" fill="#22c55e" stroke="#5a3325" stroke-width="4"/><rect x="44" y="38" width="20" height="26" rx="6" fill="#facc15" stroke="#5a3325" stroke-width="4"/><circle cx="52" cy="120" r="14" fill="#1e293b" stroke="#5a3325" stroke-width="4"/><circle cx="108" cy="120" r="14" fill="#1e293b" stroke="#5a3325" stroke-width="4"/>`) },
+      { id:'f8', name:'Piala Juara', cat:'Fantasi', rarity:'Legendaris', price:260, svg: wKawaii(`<path d="M42,36 L118,36 L108,88 C104,108 56,108 52,88 Z" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="4"/><rect x="70" y="102" width="20" height="22" fill="#d97706" stroke="#5a3325" stroke-width="4"/><rect x="48" y="122" width="64" height="16" rx="6" fill="#92400e" stroke="#5a3325" stroke-width="4"/>`) }
+    ];
+
+    const CHEST_LOCKED = `<svg class="kawaii-svg" viewBox="0 0 100 90"><g filter="url(#stickerCut)"><rect x="14" y="34" width="72" height="44" rx="10" fill="#64748b" stroke="#334155" stroke-width="4"/><rect x="10" y="22" width="80" height="20" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="4"/><rect x="42" y="38" width="16" height="18" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/></g></svg>`;
+    const CHEST_READY  = `<svg class="kawaii-svg" viewBox="0 0 100 90"><g filter="url(#stickerCut)"><rect x="14" y="34" width="72" height="44" rx="10" fill="#d97706" stroke="#5a3325" stroke-width="4"/><rect x="10" y="20" width="80" height="22" rx="8" fill="url(#goldStarGrad)" stroke="#5a3325" stroke-width="4"/><rect x="41" y="35" width="18" height="20" rx="5" fill="#fef08a" stroke="#5a3325" stroke-width="3"/><polygon points="86,8 89,15 96,17 89,19 86,26 83,19 76,17 83,15" fill="#fff07c" stroke="#5a3325" stroke-width="2"/></g></svg>`;
+    const CHEST_OPENED = `<svg class="kawaii-svg" viewBox="0 0 100 90"><g filter="url(#stickerCut)"><polygon points="14,38 22,14 78,14 86,38" fill="#fbbf24" stroke="#5a3325" stroke-width="4"/><rect x="14" y="38" width="72" height="40" rx="10" fill="#b45309" stroke="#5a3325" stroke-width="4"/><text x="50" y="65" text-anchor="middle" font-size="22" fill="#fef08a" font-weight="900">✓</text></g></svg>`;
+
+    /* =========================================================================
+       3. CURRICULUM ENGINE: 42 STAGES (7 UNITS x 6) — STRICT DECODABLE
+       ========================================================================= */
+    const VOWELS = ['a', 'i', 'u', 'e', 'o'];
+    const CONSONANTS = ['b','c','d','f','g','h','j','k','l','m','n','p','q','r','s','t','v','w','x','y','z'];
+
+    const UNIT_META = [
+      { unit: 1, title: 'Vokal & Awal B–D', color: '#58cc02', pose: 'wave' },
+      { unit: 2, title: 'Petualangan F–H',  color: '#1cb0f6', pose: 'salute' },
+      { unit: 3, title: 'Eksplorasi J–L',   color: '#ce82ff', pose: 'heart' },
+      { unit: 4, title: 'Tantangan M–P',    color: '#ff9600', pose: 'read' },
+      { unit: 5, title: 'Jagoan Q–S',       color: '#ff6b9d', pose: 'salute' },
+      { unit: 6, title: 'Lancar T–W',       color: '#00cd9c', pose: 'teach' },
+      { unit: 7, title: 'Master X–Z',       color: '#d99b00', pose: 'jump' }
+    ];
+
+    const STAGES = [];
+    STAGES.push({ num: 1, unit: 1, type: 'vokal', target: 'aiueo', pool: [], short: 'Vokal AIUEO', title: 'Huruf Vokal A I U E O', total: 10, ico: '🅰️' });
+    STAGES.push({ num: 2, unit: 1, type: 'single', target: 'b', pool: ['b'], short: 'Huruf B', title: 'Huruf B + AIUEO', total: 100, ico: 'B' });
+    for (let i = 1; i < CONSONANTS.length; i++) {
+      const c = CONSONANTS[i];
+      const pool = CONSONANTS.slice(0, i + 1);
+      const n1 = STAGES.length + 1;
+      STAGES.push({ num: n1, unit: Math.ceil(n1 / 6), type: 'single', target: c, pool: [c], short: `Huruf ${c.toUpperCase()}`, title: `Huruf ${c.toUpperCase()} + AIUEO`, total: 100, ico: c.toUpperCase() });
+      const n2 = STAGES.length + 1;
+      STAGES.push({ num: n2, unit: Math.ceil(n2 / 6), type: 'mix', target: c, pool, short: `Gabung B–${c.toUpperCase()}`, title: `Gabungan B sampai ${c.toUpperCase()}`, total: 100, ico: '🏋️' });
+    }
+
+    const REAL_WORDS = [
+      'ba-ca','ca-be','bi-ca-ra','da-da','da-du','bu-di','be-da','fo-to','ca-fe','gi-gi','gu-la','ga-do','ha-di','ja-di','ba-ju','gu-ci',
+      'ka-ki','ku-da','ka-ca','bu-ku','ke-ju','bo-la','la-da','ma-ma','ma-ta','me-ja','ma-du','li-ma','na-ma','bo-ne-ka','pa-pa','pa-gi',
+      'pi-pi','ko-pi','sa-pi','to-pi','ra-ja','ro-da','ro-ti','bi-ru','gu-ru','sa-tu','su-su','sa-pu','se-pa-tu','se-pe-da','ta-li','ta-hu',
+      'ti-ga','to-ko','ba-ta-ko','ka-yu','ba-yi','zo-na','ke-la-pa','ke-pa-la','ce-la-na','ke-re-ta','i-bu ba-ca','bu-di ba-ca','bo-la bi-ru'
+    ];
+
+    const SLIDE_CACHE = {};
+    function isAllowed(raw, cons) {
+      const set = new Set([...cons, ...VOWELS, '-', ' ']);
+      for (const ch of raw.toLowerCase()) if (!set.has(ch)) return false;
+      return true;
+    }
+    function parseItem(raw, note) {
+      const syl = [];
+      raw.split(' ').forEach((w, wi) => {
+        if (wi > 0) syl.push(' ');
+        w.split('-').forEach(s => syl.push(s));
+      });
+      return { text: raw.replace(/-/g, ''), syl, note };
+    }
+
+    function generateStageSlides(stageNum) {
+      if (SLIDE_CACHE[stageNum]) return SLIDE_CACHE[stageNum];
+      const st = STAGES[stageNum - 1];
+      const list = [], seen = new Set();
+      const add = (raw, note) => {
+        const k = raw.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        list.push(parseItem(raw, note));
+        return true;
+      };
+
+      if (st.type === 'vokal') {
+        [['A','Huruf A besar'],['a','Huruf a kecil'],['I','Huruf I besar'],['i','Huruf i kecil'],['U','Huruf U besar'],
+         ['u','Huruf u kecil'],['E','Huruf E besar'],['e','Huruf e kecil'],['O','Huruf O besar'],['o','Huruf o kecil']]
+          .forEach(([ch, note]) => list.push({ text: ch, syl: [ch], note }));
+        SLIDE_CACHE[stageNum] = list;
+        return list;
+      }
+
+      if (st.type === 'single') {
+        const c = st.target;
+        for (const v of VOWELS) add(`${c}${v}`, '1 Suku Kata');
+        for (const v1 of VOWELS) for (const v2 of VOWELS) add(`${c}${v1}-${c}${v2}`, '2 Suku Kata');
+        for (const v1 of VOWELS) for (const v2 of VOWELS) add(`${v1}-${c}${v2}`, 'Vokal + Suku Kata');
+        for (let i = 0; i < 5 && list.length < 80; i++) {
+          for (let j = 0; j < 5 && list.length < 80; j++) {
+            const v1 = VOWELS[i], v2 = VOWELS[(i + j + 1) % 5], v3 = VOWELS[(i + j * 2 + 2) % 5];
+            add(j % 2 === 0 ? `${c}${v1}-${c}${v2}-${c}${v3}` : `${v1}-${c}${v2}-${c}${v3}`, '3 Suku Kata');
+          }
+        }
+        let k = 0;
+        while (list.length < 100) {
+          add(`${c}${VOWELS[k%5]}-${c}${VOWELS[(k+1)%5]} ${c}${VOWELS[(k+2)%5]}-${c}${VOWELS[(k+4)%5]}`, '2 Kata Murni');
+          k++;
+        }
+        SLIDE_CACHE[stageNum] = list.slice(0, 100);
+        return SLIDE_CACHE[stageNum];
+      }
+
+      const pool = st.pool, newest = st.target, prevPool = pool.slice(0, -1);
+      REAL_WORDS.forEach(w => { if (list.length < 40 && w.includes(newest) && isAllowed(w, pool)) add(w, 'Kata Nyata'); });
+      REAL_WORDS.forEach(w => { if (list.length < 52 && isAllowed(w, pool)) add(w, 'Kata Nyata'); });
+
+      let seed = stageNum * 19;
+      const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      const pick = arr => arr[Math.floor(rnd() * arr.length)];
+      let g = 0;
+      while (list.length < 75 && g < 600) {
+        g++;
+        const c1 = g % 2 === 0 ? newest : pick(prevPool);
+        const c2 = g % 2 === 0 ? pick(prevPool) : newest;
+        add(`${c1}${pick(VOWELS)}-${c2}${pick(VOWELS)}`, 'Gabungan 2 Suku');
+      }
+      g = 0;
+      while (list.length < 100 && g < 700) {
+        g++;
+        add(`${newest}${pick(VOWELS)}-${pick(prevPool)}${pick(VOWELS)}-${pick(pool)}${pick(VOWELS)}`, 'Gabungan 3 Suku');
+      }
+      SLIDE_CACHE[stageNum] = list.slice(0, 100);
+      return SLIDE_CACHE[stageNum];
+    }
+
+    /* =========================================================================
+       4. PERSISTENT STATE (LOCALSTORAGE + INDEXEDDB SAFE)
+       ========================================================================= */
+    const STORE_KEY = 'annisa_membaca_clean_v1';
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+    const state = {
+      activeTab: 'path',
+      shopCat: 'Semua',
+      parentUnlocked: false,
+      stars: 25,
+      streak: 1,
+      lastDate: todayStr(),
+      dailyStars: 0,
+      dailyLog: {},
+      completedStages: [],
+      claimedChests: [],
+      stageCursor: {},
+      equippedPose: 'wave',
+      customStickers: {},
+      ownedIcons: [],
+      equippedPet: '',
+      settings: {
+        childName: 'Annisa',
+        lightMode: false,
+        voiceEngine: 'hd',
+        geminiVoice: 'Aoede',
+        deviceVoiceURI: '',
+        speed: 'lambat',
+        fontScale: 1,
+        previewAll: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (typeof d.stars === 'number') state.stars = d.stars;
+          if (typeof d.streak === 'number') state.streak = d.streak;
+          if (d.lastDate) state.lastDate = d.lastDate;
+          if (typeof d.dailyStars === 'number') state.dailyStars = d.dailyStars;
+          if (d.dailyLog) state.dailyLog = d.dailyLog;
+          if (Array.isArray(d.completedStages)) state.completedStages = d.completedStages;
+          if (Array.isArray(d.claimedChests)) state.claimedChests = d.claimedChests;
+          if (d.stageCursor) state.stageCursor = d.stageCursor;
+          if (d.equippedPose) state.equippedPose = d.equippedPose;
+          if (Array.isArray(d.ownedIcons)) state.ownedIcons = d.ownedIcons;
+          if (typeof d.equippedPet === 'string') state.equippedPet = d.equippedPet;
+          if (d.settings) state.settings = { ...state.settings, ...d.settings };
+        }
+      } catch (e) {}
+
+      const today = todayStr();
+      if (state.lastDate !== today) {
+        const diff = Math.round((new Date(today + 'T00:00:00') - new Date(state.lastDate + 'T00:00:00')) / 86400000);
+        state.streak = diff === 1 ? state.streak + 1 : 1;
+        state.lastDate = today;
+        state.dailyStars = 0;
+      }
+      document.body.classList.toggle('light-mode', !!state.settings.lightMode);
+      applyFontScaleUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          stars: state.stars, streak: state.streak, lastDate: state.lastDate,
+          dailyStars: state.dailyStars, dailyLog: state.dailyLog,
+          completedStages: state.completedStages, claimedChests: state.claimedChests,
+          stageCursor: state.stageCursor, equippedPose: state.equippedPose,
+          ownedIcons: state.ownedIcons, equippedPet: state.equippedPet,
+          settings: state.settings
+        }));
+      } catch (e) {}
+      updateGlobalStatsUI();
+    }
+
+    // IndexedDB Helper for HD Stickers & TTS Cache
+    function openIdb(dbName, storeName) {
+      return new Promise(resolve => {
+        try {
+          if (!window.indexedDB) { resolve(null); return; }
+          const req = indexedDB.open(dbName, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(storeName)) req.result.createObjectStore(storeName);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    let stickerDbP = null;
+    function getStickerDb() { if (!stickerDbP) stickerDbP = openIdb('annisa_stickers_db', 'stickers'); return stickerDbP; }
+
+    async function loadStickersFromIdb() {
+      try {
+        const db = await getStickerDb();
+        if (!db) return;
+        await new Promise(resolve => {
+          const tx = db.transaction('stickers', 'readonly');
+          const req = tx.objectStore('stickers').openCursor();
+          req.onsuccess = e => {
+            const cur = e.target.result;
+            if (cur) { state.customStickers[cur.key] = cur.value; cur.continue(); }
+            else resolve();
+          };
+          req.onerror = () => resolve();
+        });
+        updateGlobalStatsUI();
+        if (state.activeTab === 'path') renderPath();
+        else if (state.activeTab === 'stickers') renderStickersTab();
+      } catch (e) {}
+    }
+
+    async function saveStickerToIdb(poseId, dataUrl) {
+      try {
+        const db = await getStickerDb();
+        if (!db) return;
+        db.transaction('stickers', 'readwrite').objectStore('stickers').put(dataUrl, poseId);
+      } catch (e) {}
+    }
+
+    async function deleteStickerFromIdb(poseId) {
+      try {
+        const db = await getStickerDb();
+        if (!db) return;
+        db.transaction('stickers', 'readwrite').objectStore('stickers').delete(poseId);
+      } catch (e) {}
+    }
+
+    function getHighestUnlockedStage() {
+      if (state.settings.previewAll) return STAGES.length;
+      let highest = 1;
+      for (const s of STAGES) {
+        if (state.completedStages.includes(s.num)) highest = Math.min(STAGES.length, s.num + 1);
+        else break;
+      }
+      return highest;
+    }
+
+    function getStageStatus(num) {
+      if (state.completedStages.includes(num)) return 'done';
+      if (state.settings.previewAll) return 'active';
+      const u = getHighestUnlockedStage();
+      return num === u ? 'active' : num < u ? 'done' : 'locked';
+    }
+
+    function get7DayTotalSec() {
+      let sum = 0, now = new Date();
+      for (let i = 0; i < 7; i++) {
+        sum += (state.dailyLog[new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10)] || 0);
+      }
+      return sum;
+    }
+
+    /* =========================================================================
+       5. DUAL-ENGINE INDONESIAN VOICE (KLIK-ONLY: GEMINI TTS HD + id-ID FALLBACK)
+       ========================================================================= */
+    let ttsDbP = null;
+    function getTtsDb() { if (!ttsDbP) ttsDbP = openIdb('annisa_tts_db', 'audio'); return ttsDbP; }
+
+    let audioCtx = null;
+    let activeAudioSource = null;
+    let speakSessionId = 0;
+    const memTtsCache = new Map();
+    let idVoices = [];
+
+    function refreshIdVoices() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const all = window.speechSynthesis.getVoices() || [];
+        idVoices = all.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
+      } catch (e) {}
+    }
+    if ('speechSynthesis' in window) {
+      refreshIdVoices();
+      window.speechSynthesis.onvoiceschanged = refreshIdVoices;
+    }
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function stopAllVoice() {
+      speakSessionId++;
+      if (activeAudioSource) {
+        try { activeAudioSource.stop(); } catch (e) {}
+        activeAudioSource = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      setAudioLoading(false);
+    }
+
+    function setAudioLoading(show) {
+      const el = document.getElementById('audio-loading-bar');
+      if (el) el.classList.toggle('show', !!show);
+    }
+
+    function phoneticId(text) {
+      const map = { be:'bé', ce:'cé', de:'dé', fe:'fé', ge:'gé', he:'hé', je:'jé', ke:'ké', le:'lé', me:'mé', ne:'né', pe:'pé', qe:'ké', re:'ré', se:'sé', te:'té', ve:'vé', we:'wé', xe:'ksé', ye:'yé', ze:'zé' };
+      return text.split(/\s+/).map(w => map[w.toLowerCase()] || w).join(' ');
+    }
+
+    function base64ToInt16(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Int16Array(bytes.buffer);
+    }
+
+    async function getCachedTts(key) {
+      if (memTtsCache.has(key)) return memTtsCache.get(key);
+      try {
+        const db = await getTtsDb();
+        if (!db) return null;
+        return await new Promise(resolve => {
+          const req = db.transaction('audio', 'readonly').objectStore('audio').get(key);
+          req.onsuccess = () => { if (req.result) memTtsCache.set(key, req.result); resolve(req.result || null); };
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function setCachedTts(key, b64) {
+      memTtsCache.set(key, b64);
+      try {
+        const db = await getTtsDb();
+        if (db) db.transaction('audio', 'readwrite').objectStore('audio').put(b64, key);
+      } catch (e) {}
+    }
+
+    async function fetchGeminiTtsBase64(text) {
+      const voiceName = state.settings.geminiVoice || 'Aoede';
+      const pace = state.settings.speed === 'lambat' ? 'pelan dan sangat jelas' : 'jelas dan ramah';
+      const prompt = `Ucapkan dalam bahasa Indonesia asli dengan aksen guru TK Indonesia yang hangat, ${pace}: ${phoneticId(text)}`;
+      const cacheKey = `${voiceName}_${state.settings.speed}_${text.toLowerCase()}`;
+      const cached = await getCachedTts(cacheKey);
+      if (cached) return cached;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+        },
+        model: "gemini-2.5-flash-preview-tts"
+      };
+
+      const delays = [1000, 2000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const b64 = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+          if (b64) { await setCachedTts(cacheKey, b64); return b64; }
+          return null;
+        } catch (e) {
+          if (attempt < delays.length) await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+      return null;
+    }
+
+    function playPcm24k(b64, sid) {
+      return new Promise(resolve => {
+        if (sid !== speakSessionId) { resolve(false); return; }
+        const ctx = ensureAudioCtx();
+        if (!ctx) { resolve(false); return; }
+        try {
+          const pcm16 = base64ToInt16(b64);
+          const buf = ctx.createBuffer(1, pcm16.length, 24000);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < pcm16.length; i++) ch[i] = pcm16[i] / 32768;
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.connect(ctx.destination);
+          activeAudioSource = src;
+          src.onended = () => { if (activeAudioSource === src) activeAudioSource = null; resolve(true); };
+          src.start(0);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    function speakDeviceId(text, sid) {
+      return new Promise(resolve => {
+        if (sid !== speakSessionId || !('speechSynthesis' in window)) { resolve(false); return; }
+        refreshIdVoices();
+        if (!idVoices.length) {
+          showToast('⚠️ Suara Bahasa Indonesia (id-ID) belum terpasang di perangkat.', 'pout');
+          resolve(false);
+          return;
+        }
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        setTimeout(() => {
+          if (sid !== speakSessionId) { resolve(false); return; }
+          try { window.speechSynthesis.resume(); } catch (e) {}
+          const u = new SpeechSynthesisUtterance(phoneticId(text));
+          const chosen = idVoices.find(v => v.voiceURI === state.settings.deviceVoiceURI) ||
+                         idVoices.find(v => /google|gadis|damayanti|ardi/i.test(v.name)) || idVoices[0];
+          u.voice = chosen;
+          u.lang = 'id-ID';
+          u.rate = state.settings.speed === 'lambat' ? 0.78 : 0.96;
+          u.onend = () => resolve(true);
+          u.onerror = () => resolve(false);
+          window.__annisaUtter = u;
+          window.speechSynthesis.speak(u);
+        }, 60);
+      });
+    }
+
+    async function speakIndonesianText(text, sid) {
+      if (sid !== speakSessionId) return;
+      ensureAudioCtx();
+      if (state.settings.voiceEngine === 'hd') {
+        setAudioLoading(true);
+        const b64 = await fetchGeminiTtsBase64(text);
+        setAudioLoading(false);
+        if (sid !== speakSessionId) return;
+        if (b64) {
+          updateVoiceBadges(true);
+          await playPcm24k(b64, sid);
+          return;
+        }
+        updateVoiceBadges(false);
+      }
+      await speakDeviceId(text, sid);
+    }
+
+    function updateVoiceBadges(isHd) {
+      const txt = isHd ? '🇮🇩 HD' : '🇮🇩 id-ID';
+      const sideTxt = isHd ? '🇮🇩 Suara Indonesia HD' : '🇮🇩 Suara Perangkat id-ID';
+      const b1 = document.getElementById('lesson-voice-badge');
+      const b2 = document.getElementById('side-voice-badge');
+      if (b1) { b1.textContent = txt; b1.classList.toggle('fallback', !isHd); }
+      if (b2) { b2.textContent = sideTxt; b2.classList.toggle('fallback', !isHd); }
+    }
+
+    /* =========================================================================
+       6. GLOBAL UI & NAVIGATION
+       ========================================================================= */
+    function updateGlobalStatsUI() {
+      const doneCount = state.completedStages.length;
+      const todaySec = state.dailyLog[todayStr()] || 0;
+      const poseObj = ANNISA_POSES.find(x => x.id === state.equippedPose) || ANNISA_POSES[0];
+      const avatarHtml = getAnnisaPoseHTML(state.equippedPose);
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+
+      setTxt('mob-child-name', state.settings.childName);
+      setTxt('mob-stars', state.stars);
+      setTxt('mob-streak', state.streak);
+      setTxt('mob-time', fmtTime(todaySec));
+
+      setTxt('desk-stars', state.stars);
+      setTxt('desk-streak', state.streak);
+      setTxt('desk-done', doneCount);
+      setTxt('side-child-name', state.settings.childName);
+      setTxt('side-avatar-name', poseObj.name);
+      setTxt('side-daily-stars', state.dailyStars);
+      setTxt('side-today-time', fmtTime(todaySec));
+
+      const fill = document.getElementById('side-daily-fill');
+      if (fill) fill.style.width = `${Math.min(100, (state.dailyStars / 50) * 100)}%`;
+
+      setHtml('brand-avatar-slot', avatarHtml);
+      setHtml('mob-brand-avatar', avatarHtml);
+      setHtml('side-avatar', avatarHtml);
+      updateVoiceBadges(state.settings.voiceEngine === 'hd');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['path', 'shop', 'collection', 'stickers', 'parent'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        if (sec) sec.style.display = t === tab ? 'block' : 'none';
+      });
+      document.querySelectorAll('.nav-item, .mob-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      const fab = document.getElementById('jump-fab');
+      if (fab) fab.style.display = tab === 'path' ? 'flex' : 'none';
+
+      if (tab === 'path') renderPath();
+      else if (tab === 'shop') renderShop();
+      else if (tab === 'collection') renderCollection();
+      else if (tab === 'stickers') renderStickersTab();
+      else if (tab === 'parent') renderParentPanel();
+    }
+
+    function toggleThemeQuick() {
+      state.settings.lightMode = !state.settings.lightMode;
+      document.body.classList.toggle('light-mode', state.settings.lightMode);
+      saveState();
+      showToast(state.settings.lightMode ? '☀️ Mode Terang aktif' : '🌙 Mode Gelap aktif');
+    }
+
+    function applyFontScaleUI() {
+      document.documentElement.style.setProperty('--font-scale', String(state.settings.fontScale || 1));
+      const b = document.getElementById('lesson-font-btn');
+      if (b) b.textContent = state.settings.fontScale >= 1.15 ? '🔍 A++' : state.settings.fontScale <= 0.9 ? '🔍 A' : '🔍 A+';
+    }
+    function cycleFontScale() {
+      const s = state.settings.fontScale || 1;
+      state.settings.fontScale = s < 0.95 ? 1 : s < 1.15 ? 1.2 : 0.85;
+      applyFontScaleUI();
+      saveState();
+    }
+
+    /* =========================================================================
+       7. TAB 1: S-CURVE LEARNING PATH (42 STAGES + 7 CHESTS)
+       ========================================================================= */
+    const S_OFFSETS = [0, -58, -72, 0, 58, 72];
+
+    function renderPath() {
+      const petObj = ICON_CATALOG.find(ic => ic.id === state.equippedPet);
+      let html = '<div class="path-container">';
+
+      UNIT_META.forEach(u => {
+        const unitStages = STAGES.filter(s => s.unit === u.unit);
+        const unitAllDone = unitStages.every(s => state.completedStages.includes(s.num));
+        const chestClaimed = state.claimedChests.includes(u.unit);
+
+        html += `
+          <div class="unit-banner" style="background:${u.color};">
+            <div>
+              <div class="unit-kicker">UNIT ${u.unit} • TAHAP ${unitStages[0].num}–${unitStages[unitStages.length - 1].num}</div>
+              <h2>${u.title}</h2>
+            </div>
+            <button class="unit-guide-btn" onclick="openUnitGuide(${u.unit})">📖 Panduan</button>
+          </div>
+          <div class="unit-nodes">
+        `;
+
+        unitStages.forEach((st, idx) => {
+          const status = getStageStatus(st.num);
+          const offset = S_OFFSETS[idx % S_OFFSETS.length];
+          const curSlide = state.stageCursor[st.num] || 0;
+          const bubbleTxt = curSlide > 0 ? `LANJUT #${curSlide + 1}` : 'MULAI!';
+          const showMascot = idx === 2;
+          const showPet = idx === 4 && petObj;
+
+          html += `
+            <div class="node-row">
+              ${showMascot ? `<div class="path-mascot ${u.unit % 2 === 1 ? 'left' : 'right'}">${getAnnisaPoseHTML(u.pose)}</div>` : ''}
+              ${showPet ? `<div class="path-pet ${u.unit % 2 === 1 ? 'right' : 'left'}" onclick="greetPet(this,'${petObj.name}')" title="Sapa ${petObj.name}">${petObj.svg}</div>` : ''}
+              <div class="node-wrap" style="transform:translateX(${offset}px);">
+                ${status === 'active' ? `<div id="active-stage-anchor" class="start-bubble">${bubbleTxt}</div>` : ''}
+                <button id="stage-btn-${st.num}" class="stage-circle ${status}" onclick="onClickStage(${st.num})">
+                  <span class="st-ico">${status === 'done' ? '★' : status === 'locked' ? '🔒' : st.ico}</span>
+                  <span class="st-num">#${st.num}</span>
+                </button>
+                <div class="stage-label ${status === 'locked' ? 'locked-lbl' : status === 'done' ? 'done-lbl' : ''}">${st.short}</div>
+              </div>
+            </div>
+          `;
+        });
+
+        const chestSvg = chestClaimed ? CHEST_OPENED : unitAllDone ? CHEST_READY : CHEST_LOCKED;
+        const chestCls = chestClaimed ? '' : unitAllDone ? 'ready' : '';
+        html += `
+          <div class="node-row">
+            <div class="node-wrap">
+              <button id="chest-btn-${u.unit}" class="chest-btn ${chestCls}" onclick="onClickChest(${u.unit})" title="Peti Hadiah Unit ${u.unit}">${chestSvg}</button>
+              <div class="stage-label ${unitAllDone ? 'done-lbl' : 'locked-lbl'}">${chestClaimed ? 'Peti Terbuka ✓' : unitAllDone ? '🎁 Klaim +50 ⭐!' : 'Peti Unit ' + u.unit}</div>
+            </div>
+          </div>
+        </div>`;
+      });
+
+      html += '</div>';
+      document.getElementById('tab-path').innerHTML = html;
+    }
+
+    function greetPet(el, name) {
+      el.classList.remove('pet-hop');
+      void el.offsetWidth;
+      el.classList.add('pet-hop');
+      showToast(`✨ ${name} menyemangati ${state.settings.childName} belajar!`, 'heart');
+    }
+
+    function scrollToActiveStage() {
+      const el = document.getElementById('active-stage-anchor');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function openUnitGuide(unitNum) {
+      const u = UNIT_META.find(x => x.unit === unitNum);
+      const list = STAGES.filter(s => s.unit === unitNum).map(s => `<li><strong>Tahap ${s.num}:</strong> ${s.title} (${s.total} slide)</li>`).join('');
+      openModal(`
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <div style="width:62px;height:62px;">${getAnnisaPoseHTML(u.pose)}</div>
+          <div><h3 style="margin:0;">📖 Panduan Unit ${u.unit}: ${u.title}</h3></div>
+        </div>
+        <ul style="padding-left:20px;line-height:1.7;font-size:0.9rem;">${list}</ul>
+        <button class="duo-btn btn-blue" style="width:100%;margin-top:10px;" onclick="closeModal()">Tutup</button>
+      `);
+    }
+
+    function onClickStage(num) {
+      const status = getStageStatus(num);
+      if (status === 'locked') {
+        const btn = document.getElementById(`stage-btn-${num}`);
+        if (btn) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); }
+        showToast(`🔒 Selesaikan Tahap ${num - 1} dulu ya!`, 'pout');
+        return;
+      }
+      startLesson(num);
+    }
+
+    function onClickChest(unitNum) {
+      const unitStages = STAGES.filter(s => s.unit === unitNum);
+      const unitAllDone = unitStages.every(s => state.completedStages.includes(s.num));
+      if (state.claimedChests.includes(unitNum)) {
+        showToast('🎁 Peti Unit ' + unitNum + ' sudah pernah dibuka!', 'trophy');
+        return;
+      }
+      if (!unitAllDone) {
+        const btn = document.getElementById(`chest-btn-${unitNum}`);
+        if (btn) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); }
+        showToast(`🔒 Selesaikan 6 tahap di Unit ${unitNum} untuk membuka peti!`, 'pout');
+        return;
+      }
+      state.claimedChests.push(unitNum);
+      state.stars += 50;
+      state.dailyStars += 50;
+      saveState();
+      launchConfetti();
+      renderPath();
+      showToast(`🎉 Peti Unit ${unitNum} terbuka! +50 ⭐ Bintang!`, 'jump');
+    }
+
+    /* =========================================================================
+       8. FULL-SCREEN READING LESSON (100% SLIDE EJAAN + DIRECT NEXT STAGE)
+       ========================================================================= */
+    const lesson = {
+      stageNum: 1,
+      slides: [],
+      idx: 0,
+      sec: 0,
+      timer: null,
+      celebrating: false
+    };
+
+    function startLesson(stageNum) {
+      stopAllVoice();
+      clearInterval(lesson.timer);
+      lesson.stageNum = stageNum;
+      lesson.slides = generateStageSlides(stageNum);
+      const saved = state.stageCursor[stageNum] || 0;
+      lesson.idx = saved >= lesson.slides.length ? 0 : saved;
+      lesson.sec = 0;
+      lesson.celebrating = false;
+
+      document.getElementById('lesson-screen').classList.add('open');
+      document.getElementById('lesson-watch').textContent = '⏱️ 00:00';
+      lesson.timer = setInterval(() => {
+        lesson.sec++;
+        const today = todayStr();
+        state.dailyLog[today] = (state.dailyLog[today] || 0) + 1;
+        document.getElementById('lesson-watch').textContent = `⏱️ ${fmtTime(lesson.sec)}`;
+        if (lesson.sec % 15 === 0) saveState();
+      }, 1000);
+
+      renderLessonSlide();
+    }
+
+    function closeLesson() {
+      stopAllVoice();
+      clearInterval(lesson.timer);
+      lesson.timer = null;
+      if (!lesson.celebrating) state.stageCursor[lesson.stageNum] = lesson.idx;
+      saveState();
+      document.getElementById('lesson-screen').classList.remove('open');
+      renderPath();
+    }
+
+    function renderLessonSlide() {
+      const st = STAGES[lesson.stageNum - 1];
+      const item = lesson.slides[lesson.idx];
+      const total = lesson.slides.length;
+      const isLast = lesson.idx === total - 1;
+
+      document.getElementById('lesson-prog').style.width = `${((lesson.idx + 1) / total) * 100}%`;
+      document.getElementById('lesson-slide-counter').textContent = `${lesson.idx + 1}/${total}`;
+
+      const wordCls = item.text.length >= 10 ? 'long' : item.text.length >= 6 ? 'med' : '';
+      let colorIdx = 0;
+      const chipsHtml = item.syl.map((s, si) => {
+        if (s === ' ') return `<span class="word-gap"></span>`;
+        const c = `c${colorIdx++ % 4}`;
+        return `<button id="chip-${si}" class="syl-chip ${c}" onclick="tapSyllableChip(${si},'${s}')">${s}</button>`;
+      }).join('');
+
+      document.getElementById('lesson-body').innerHTML = `
+        <div class="slide-meta-row">
+          <div id="lesson-mascot" class="lesson-mascot-box">${getAnnisaPoseHTML('read')}</div>
+          <span class="slide-pill">Tahap ${st.num}: ${st.title}</span>
+          <span class="slide-pill gold">${item.note} • ${lesson.idx + 1}/${total}</span>
+        </div>
+
+        <div class="slide-stage-row">
+          <button class="slide-arrow-btn" ${lesson.idx === 0 ? 'disabled' : ''} onclick="stepLesson(-1)" title="Slide Sebelumnya">❮</button>
+          <div class="big-read-card">
+            <div class="main-word-display ${wordCls}">${item.text}</div>
+            <div class="syl-chips-wrap">${chipsHtml}</div>
+            <div id="audio-loading-bar" class="audio-loading-bar">
+              <div class="audio-wave"><span></span><span></span><span></span></div>
+              <span>Menyiapkan suara Indonesia...</span>
+            </div>
+          </div>
+          <button class="slide-arrow-btn ${isLast ? 'finish-arrow' : ''}" onclick="stepLesson(1)" title="${isLast ? 'Selesai Tahap' : 'Slide Berikutnya'}">${isLast ? '✓' : '❯'}</button>
+        </div>
+
+        <div class="lesson-actions-row">
+          <button class="duo-btn btn-blue" onclick="readCurrentWord()">🔊 Baca Kata</button>
+          <button class="duo-btn btn-orange" onclick="spellCurrentWord()">🐢 Eja Suku Kata</button>
+          <button class="duo-btn btn-purple" onclick="openSlideListModal()">📋 Daftar Slide</button>
+        </div>
+      `;
+
+      document.getElementById('lesson-footer-inner').innerHTML = `
+        <button class="duo-btn btn-ghost" ${lesson.idx === 0 ? 'disabled' : ''} onclick="stepLesson(-1)">❮ Sebelumnya</button>
+        <button class="duo-btn ${isLast ? 'btn-gold' : 'btn-green'}" onclick="stepLesson(1)">${isLast ? 'Selesai Tahap ★' : 'Lanjut ❯'}</button>
+      `;
+    }
+
+    function stepLesson(delta) {
+      if (lesson.celebrating) return;
+      stopAllVoice();
+      const next = lesson.idx + delta;
+      if (next < 0) return;
+      if (next >= lesson.slides.length) {
+        finishLessonCelebration();
+        return;
+      }
+      lesson.idx = next;
+      state.stageCursor[lesson.stageNum] = lesson.idx;
+      saveState();
+      renderLessonSlide();
+    }
+
+    async function tapSyllableChip(si, syl) {
+      stopAllVoice();
+      const sid = speakSessionId;
+      document.querySelectorAll('.syl-chip.lit').forEach(el => el.classList.remove('lit'));
+      const chip = document.getElementById(`chip-${si}`);
+      if (chip) chip.classList.add('lit');
+      const m = document.getElementById('lesson-mascot');
+      if (m) m.innerHTML = getAnnisaPoseHTML('teach');
+      await speakIndonesianText(syl, sid);
+      if (sid === speakSessionId && chip) chip.classList.remove('lit');
+    }
+
+    async function readCurrentWord() {
+      stopAllVoice();
+      const sid = speakSessionId;
+      const item = lesson.slides[lesson.idx];
+      const m = document.getElementById('lesson-mascot');
+      if (m) m.innerHTML = getAnnisaPoseHTML('salute');
+      await speakIndonesianText(item.text, sid);
+    }
+
+    async function spellCurrentWord() {
+      stopAllVoice();
+      const sid = speakSessionId;
+      const item = lesson.slides[lesson.idx];
+      const m = document.getElementById('lesson-mascot');
+      if (m) m.innerHTML = getAnnisaPoseHTML('teach');
+
+      for (let i = 0; i < item.syl.length; i++) {
+        if (sid !== speakSessionId) return;
+        const s = item.syl[i];
+        if (s === ' ') { await new Promise(r => setTimeout(r, 220)); continue; }
+        document.querySelectorAll('.syl-chip.lit').forEach(el => el.classList.remove('lit'));
+        const chip = document.getElementById(`chip-${i}`);
+        if (chip) chip.classList.add('lit');
+        await speakIndonesianText(s, sid);
+        await new Promise(r => setTimeout(r, 140));
+      }
+      if (sid !== speakSessionId) return;
+      document.querySelectorAll('.syl-chip.lit').forEach(el => el.classList.remove('lit'));
+      if (item.syl.filter(x => x !== ' ').length > 1) {
+        await new Promise(r => setTimeout(r, 180));
+        await speakIndonesianText(item.text, sid);
+      }
+    }
+
+    function openSlideListModal() {
+      const btns = lesson.slides.map((s, i) =>
+        `<button class="slide-jump-btn ${i === lesson.idx ? 'cur' : i < lesson.idx ? 'passed' : ''}" onclick="jumpToSlide(${i})">#${i + 1}<br/><span style="font-size:0.72rem;opacity:0.85;">${s.text}</span></button>`
+      ).join('');
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;">📋 Daftar Slide (${lesson.slides.length})</h3>
+          <button class="duo-btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div class="slide-jump-grid">${btns}</div>
+      `);
+    }
+
+    function jumpToSlide(i) {
+      stopAllVoice();
+      lesson.idx = i;
+      state.stageCursor[lesson.stageNum] = i;
+      saveState();
+      closeModal();
+      renderLessonSlide();
+    }
+
+    function finishLessonCelebration() {
+      stopAllVoice();
+      clearInterval(lesson.timer);
+      lesson.timer = null;
+      lesson.celebrating = true;
+
+      const st = STAGES[lesson.stageNum - 1];
+      const isFirst = !state.completedStages.includes(st.num);
+      const reward = isFirst ? (st.num === 1 ? 20 : 30) : 10;
+      if (isFirst) state.completedStages.push(st.num);
+      state.stageCursor[st.num] = 0;
+      state.stars += reward;
+      state.dailyStars += reward;
+      saveState();
+      launchConfetti();
+
+      const hasNext = st.num < STAGES.length;
+      const nextSt = hasNext ? STAGES[st.num] : null;
+
+      document.getElementById('lesson-body').innerHTML = `
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;max-width:520px;">
+          <div style="width:150px;height:150px;animation:gentleFloat 2.4s infinite;">${getAnnisaPoseHTML('trophy')}</div>
+          <h2 style="margin:0;font-size:1.6rem;color:var(--gold);">🎉 Hebat, ${state.settings.childName}!</h2>
+          <p style="margin:0;font-size:0.96rem;color:var(--text-sub);font-weight:800;">
+            Tahap ${st.num} (${st.title}) selesai! Kamu mendapat <strong style="color:var(--gold);">+${reward} ⭐ Bintang</strong>!
+          </p>
+          ${hasNext ? `<button class="duo-btn btn-green btn-lg" style="width:100%;" onclick="startLesson(${nextSt.num})">LANJUT KE PELAJARAN BERIKUTNYA ➜</button>
+            <div style="font-size:0.8rem;color:var(--text-sub);font-weight:800;">Berikutnya: Tahap ${nextSt.num} — ${nextSt.title}</div>` :
+            `<div style="font-size:1rem;font-weight:900;color:var(--green);">👑 Selamat! Semua 42 Tahap Membaca telah selesai!</div>`}
+          <button class="duo-btn btn-ghost btn-sm" onclick="closeLesson()">🗺️ Kembali ke Peta</button>
+        </div>
+      `;
+      document.getElementById('lesson-footer-inner').innerHTML = '';
+    }
+
+    /* =========================================================================
+       9. TAB: STIKER ANNISA (8 POSE + MULTI-UPLOAD HD PNG VIA INDEXEDDB)
+       ========================================================================= */
+    function renderStickersTab() {
+      const cards = ANNISA_POSES.map(p => {
+        const isEq = state.equippedPose === p.id;
+        const hasPng = !!state.customStickers[p.id];
+        return `
+          <div class="icon-card owned ${isEq ? 'equipped' : ''}">
+            <span class="rarity-tag ${hasPng ? 'r-legendaris' : 'r-langka'}">${hasPng ? 'PNG HD Asli ✓' : 'Stiker Bawaan'}</span>
+            <div class="icon-svg-box">${getAnnisaPoseHTML(p.id)}</div>
+            <div class="icon-name">${p.name}</div>
+            <div class="icon-sub">${p.role}</div>
+            <button class="duo-btn ${isEq ? 'btn-gold' : 'btn-green'} btn-sm" style="width:100%;" ${isEq ? 'disabled' : ''} onclick="equipAnnisaPose('${p.id}')">
+              ${isEq ? '✓ Avatar Utama' : 'Jadikan Avatar'}
+            </button>
+            <div style="display:flex;gap:6px;width:100%;">
+              <label class="duo-btn btn-blue btn-sm" style="flex:1;cursor:pointer;">
+                📷 Upload PNG
+                <input type="file" accept="image/png,image/jpeg,image/webp" onchange="uploadStickerPng(event,'${p.id}')" style="display:none;" />
+              </label>
+              ${hasPng ? `<button class="duo-btn btn-red btn-sm" onclick="removeCustomSticker('${p.id}')" title="Reset ke Bawaan">↺</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('tab-stickers').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 style="margin:0 0 4px;">👗 Stiker Annisa (8 Pose)</h2>
+            <div style="font-size:0.84rem;color:var(--text-sub);font-weight:800;">Unggah stiker PNG asli berkualitas HD (tersimpan aman di IndexedDB).</div>
+          </div>
+        </div>
+        <div id="sticker-dropzone" class="drop-zone" ondragover="event.preventDefault();this.classList.add('dragover');" ondragleave="this.classList.remove('dragover');" ondrop="handleDropStickers(event)">
+          <div style="font-weight:900;font-size:0.94rem;margin-bottom:6px;">📦 Tarik &amp; Lepas atau Pilih Hingga 8 File PNG Sekaligus</div>
+          <label class="duo-btn btn-pink btn-sm" style="cursor:pointer;">
+            📦 Pilih Banyak File PNG
+            <input type="file" accept="image/png,image/jpeg,image/webp" multiple onchange="uploadMultipleStickers(event)" style="display:none;" />
+          </label>
+        </div>
+        <div class="icon-grid">${cards}</div>
+      `;
+    }
+
+    function equipAnnisaPose(poseId) {
+      state.equippedPose = poseId;
+      saveState();
+      showToast('✨ Avatar utama Annisa diperbarui!', poseId);
+      renderStickersTab();
+    }
+
+    function processPngFile(file, poseId, silent = false) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          state.customStickers[poseId] = reader.result;
+          await saveStickerToIdb(poseId, reader.result);
+          if (!silent) { updateGlobalStatsUI(); renderStickersTab(); showToast('📷 Stiker PNG HD berhasil dipasang!', poseId); }
+          resolve();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadStickerPng(ev, poseId) {
+      const f = ev.target.files && ev.target.files[0];
+      if (f) await processPngFile(f, poseId, false);
+    }
+    async function uploadMultipleStickers(ev) {
+      const files = Array.from(ev.target.files || []).slice(0, ANNISA_POSES.length);
+      if (!files.length) return;
+      for (let i = 0; i < files.length; i++) await processPngFile(files[i], ANNISA_POSES[i].id, true);
+      updateGlobalStatsUI(); renderStickersTab();
+      showToast(`📦 ${files.length} stiker PNG HD dipasang!`, ANNISA_POSES[0].id);
+    }
+    async function handleDropStickers(ev) {
+      ev.preventDefault();
+      const dz = document.getElementById('sticker-dropzone');
+      if (dz) dz.classList.remove('dragover');
+      const files = Array.from(ev.dataTransfer.files || []).filter(f => f.type.startsWith('image/')).slice(0, ANNISA_POSES.length);
+      if (!files.length) return;
+      for (let i = 0; i < files.length; i++) await processPngFile(files[i], ANNISA_POSES[i].id, true);
+      updateGlobalStatsUI(); renderStickersTab();
+      showToast(`📦 ${files.length} stiker PNG HD dipasang!`, ANNISA_POSES[0].id);
+    }
+    async function removeCustomSticker(poseId) {
+      delete state.customStickers[poseId];
+      await deleteStickerFromIdb(poseId);
+      updateGlobalStatsUI(); renderStickersTab();
+      showToast('↺ Dikembalikan ke stiker bawaan.', poseId);
+    }
+
+    /* =========================================================================
+       10. TAB: TOKO 32 IKON & MUSEUM KOLEKSIKU (JUAL 70%)
+       ========================================================================= */
+    const CATEGORIES = ['Semua', 'Dinosaurus', 'Hewan Lucu', 'Buah-Buahan', 'Fantasi'];
+
+    function renderShop() {
+      const items = state.shopCat === 'Semua' ? ICON_CATALOG : ICON_CATALOG.filter(i => i.cat === state.shopCat);
+      const tabs = CATEGORIES.map(cat => `<button class="cat-btn ${state.shopCat === cat ? 'active' : ''}" onclick="state.shopCat='${cat}';renderShop();">${cat}</button>`).join('');
+      const cards = items.map(ic => {
+        const owned = state.ownedIcons.includes(ic.id);
+        const eq = state.equippedPet === ic.id;
+        const sellVal = Math.floor(ic.price * 0.7);
+        const btn = eq ? `<button class="duo-btn btn-gold btn-sm" style="width:100%;" disabled>✓ Teman Aktif</button>` :
+                    owned ? `<button class="duo-btn btn-green btn-sm" style="width:100%;" onclick="equipPet('${ic.id}')">Pasang di Peta</button>` :
+                    `<button class="duo-btn ${state.stars >= ic.price ? 'btn-blue' : 'btn-ghost'} btn-sm" style="width:100%;" onclick="buyIcon('${ic.id}')">Beli ${ic.price} ⭐</button>`;
+        return `
+          <div class="icon-card ${owned ? 'owned' : ''} ${eq ? 'equipped' : ''}">
+            <span class="rarity-tag r-${ic.rarity.toLowerCase()}">${ic.rarity}</span>
+            <div class="icon-svg-box">${ic.svg}</div>
+            <div class="icon-name">${ic.name}</div>
+            <div class="icon-price">Beli: ${ic.price} ⭐ • Jual: ${sellVal} ⭐</div>
+            ${btn}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('tab-shop').innerHTML = `
+        <div class="section-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:60px;height:60px;">${getAnnisaPoseHTML('jump')}</div>
+            <div>
+              <h2 style="margin:0 0 4px;">🛍️ Toko 32 Ikon Kawaii</h2>
+              <div style="font-size:0.82rem;color:var(--text-sub);font-weight:800;">Kumpulkan ⭐ Bintang lalu koleksi semua stiker lucunya!</div>
+            </div>
+          </div>
+          <span class="stat-pill star" style="font-size:1rem;padding:8px 14px;">⭐ ${state.stars}</span>
+        </div>
+        <div class="cat-tabs">${tabs}</div>
+        <div class="icon-grid">${cards}</div>
+      `;
+    }
+
+    function buyIcon(id) {
+      const ic = ICON_CATALOG.find(x => x.id === id);
+      if (!ic || state.ownedIcons.includes(id)) return;
+      if (state.stars < ic.price) { showToast(`⭐ Bintangmu kurang ${ic.price - state.stars} lagi!`, 'pout'); return; }
+      state.stars -= ic.price;
+      state.ownedIcons.push(id);
+      state.equippedPet = id;
+      saveState();
+      launchConfetti();
+      showToast(`🎉 Berhasil membeli ${ic.name}!`, 'jump');
+      renderShop();
+    }
+
+    function equipPet(id) {
+      state.equippedPet = id;
+      saveState();
+      const ic = ICON_CATALOG.find(x => x.id === id);
+      showToast(`✨ ${ic.name} kini menemani di Peta!`, 'heart');
+      if (state.activeTab === 'shop') renderShop();
+      else renderCollection();
+    }
+
+    function renderCollection() {
+      const list = ICON_CATALOG.filter(ic => state.ownedIcons.includes(ic.id));
+      const totalVal = list.reduce((a, ic) => a + Math.floor(ic.price * 0.7), 0);
+      const cards = list.length ? list.map(ic => {
+        const eq = state.equippedPet === ic.id;
+        const sellVal = Math.floor(ic.price * 0.7);
+        return `
+          <div class="icon-card owned ${eq ? 'equipped' : ''}">
+            <span class="rarity-tag r-${ic.rarity.toLowerCase()}">${ic.rarity}</span>
+            <div class="icon-svg-box" onclick="greetPet(this,'${ic.name}')">${ic.svg}</div>
+            <div class="icon-name">${ic.name}</div>
+            <div class="icon-price">Nilai Jual: ${sellVal} ⭐</div>
+            <div style="display:flex;gap:6px;width:100%;">
+              <button class="duo-btn ${eq ? 'btn-gold' : 'btn-green'} btn-sm" style="flex:1;" ${eq ? 'disabled' : ''} onclick="equipPet('${ic.id}')">${eq ? '✓ Aktif' : 'Pasang'}</button>
+              <button class="duo-btn btn-red btn-sm" onclick="confirmSellIcon('${ic.id}')">Jual</button>
+            </div>
+          </div>
+        `;
+      }).join('') : `
+        <div class="stat-card" style="grid-column:1/-1;text-align:center;padding:28px;">
+          <div style="width:92px;height:92px;margin:0 auto 10px;">${getAnnisaPoseHTML('heart')}</div>
+          <h3 style="margin:0 0 6px;">Koleksi Masih Kosong</h3>
+          <p style="margin:0 0 14px;font-size:0.86rem;color:var(--text-sub);">Kumpulkan ⭐ Bintang dari belajar membaca lalu beli ikon pertamamu!</p>
+          <button class="duo-btn btn-gold" onclick="switchTab('shop')">🛍️ Kunjungi Toko Ikon</button>
+        </div>
+      `;
+
+      document.getElementById('tab-collection').innerHTML = `
+        <div class="section-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:58px;height:58px;">${getAnnisaPoseHTML('heart')}</div>
+            <div>
+              <h2 style="margin:0 0 4px;">🏆 Museum Koleksiku (${list.length}/${ICON_CATALOG.length})</h2>
+              <div style="font-size:0.82rem;color:var(--text-sub);font-weight:800;">Total Nilai Jual: <strong style="color:var(--gold);">${totalVal} ⭐</strong> (Ketuk ikon untuk menyapa!)</div>
+            </div>
+          </div>
+          <button class="duo-btn btn-gold btn-sm" onclick="switchTab('shop')">🛍️ Beli Ikon</button>
+        </div>
+        <div class="icon-grid">${cards}</div>
+      `;
+    }
+
+    function confirmSellIcon(id) {
+      const ic = ICON_CATALOG.find(x => x.id === id);
+      if (!ic) return;
+      const sellVal = Math.floor(ic.price * 0.7);
+      openModal(`
+        <div style="text-align:center;">
+          <div style="width:84px;height:84px;margin:0 auto 8px;">${ic.svg}</div>
+          <h3 style="margin:0 0 6px;">Jual ${ic.name}?</h3>
+          <p style="margin:0 0 16px;font-size:0.88rem;color:var(--text-sub);font-weight:800;">Kamu menerima kembali <strong style="color:var(--gold);">+${sellVal} ⭐</strong> (70%).</p>
+          <div style="display:flex;gap:10px;">
+            <button class="duo-btn btn-ghost" style="flex:1;" onclick="closeModal()">Batal</button>
+            <button class="duo-btn btn-red" style="flex:1;" onclick="executeSellIcon('${ic.id}')">Jual (+${sellVal} ⭐)</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeSellIcon(id) {
+      const ic = ICON_CATALOG.find(x => x.id === id);
+      if (!ic) return;
+      const sellVal = Math.floor(ic.price * 0.7);
+      state.ownedIcons = state.ownedIcons.filter(x => x !== id);
+      if (state.equippedPet === id) state.equippedPet = '';
+      state.stars += sellVal;
+      saveState();
+      closeModal();
+      showToast(`💰 ${ic.name} terjual (+${sellVal} ⭐)`, 'trophy');
+      renderCollection();
+    }
+
+    /* =========================================================================
+       11. TAB: GERBANG ORANG TUA & LAPORAN CETAK A4 HEMAT TINTA
+       ========================================================================= */
+    let gateAnswer = 0, resetArmed = false;
+
+    function openParentGateOrTab() {
+      if (state.parentUnlocked) { switchTab('parent'); return; }
+      const a = 3 + Math.floor(Math.random() * 6), b = 2 + Math.floor(Math.random() * 5);
+      gateAnswer = a + b;
+      openModal(`
+        <div style="text-align:center;">
+          <h3 style="margin:0 0 6px;">🔒 Gerbang Orang Tua</h3>
+          <p style="margin:0 0 12px;font-size:0.88rem;color:var(--text-sub);font-weight:800;">Berapakah hasil dari <strong>${a} + ${b}</strong>?</p>
+          <input id="gate-input" type="number" class="p-input" style="text-align:center;font-size:1.2rem;max-width:140px;margin:0 auto 14px;" placeholder="?" />
+          <div style="display:flex;gap:10px;">
+            <button class="duo-btn btn-ghost" style="flex:1;" onclick="closeModal()">Batal</button>
+            <button class="duo-btn btn-green" style="flex:1;" onclick="verifyParentGate()">Masuk</button>
+          </div>
+        </div>
+      `);
+      setTimeout(() => { const inp = document.getElementById('gate-input'); if (inp) inp.focus(); }, 80);
+    }
+
+    function verifyParentGate() {
+      if (parseInt(document.getElementById('gate-input').value, 10) === gateAnswer) {
+        state.parentUnlocked = true; closeModal(); switchTab('parent');
+      } else showToast('❌ Jawaban belum tepat, coba lagi!');
+    }
+
+    function renderParentPanel() {
+      refreshIdVoices();
+      const devVoiceOpts = idVoices.length
+        ? idVoices.map(v => `<option value="${v.voiceURI}" ${state.settings.deviceVoiceURI === v.voiceURI ? 'selected' : ''}>${v.name} (${v.lang})</option>`).join('')
+        : `<option value="">(Tidak ada suara id-ID terdeteksi di browser)</option>`;
+
+      document.getElementById('tab-parent').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 style="margin:0 0 4px;">⚙️ Pengaturan &amp; Laporan Orang Tua</h2>
+            <div style="font-size:0.84rem;color:var(--text-sub);font-weight:800;">
+              Selesai: <strong>${state.completedStages.length}/42</strong> • Bintang: <strong>${state.stars} ⭐</strong> • 7 Hari: <strong>${Math.round(get7DayTotalSec() / 60)} menit</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="display:flex;flex-direction:column;gap:13px;margin-bottom:14px;">
+          <label style="font-weight:900;font-size:0.86rem;">Nama Anak
+            <input id="set-name" class="p-input" value="${state.settings.childName}" onchange="saveParentSettings()" />
+          </label>
+          <label style="font-weight:900;font-size:0.86rem;">Mesin Suara Bahasa Indonesia
+            <select id="set-engine" class="p-input" onchange="saveParentSettings()">
+              <option value="hd" ${state.settings.voiceEngine === 'hd' ? 'selected' : ''}>🇮🇩 Suara Indonesia HD (Gemini TTS — Rekomendasi)</option>
+              <option value="device" ${state.settings.voiceEngine === 'device' ? 'selected' : ''}>🇮🇩 Suara Perangkat Offline (id-ID)</option>
+            </select>
+          </label>
+          <label style="font-weight:900;font-size:0.86rem;">Karakter Suara Guru (HD)
+            <select id="set-gvoice" class="p-input" onchange="saveParentSettings()">
+              <option value="Aoede"  ${state.settings.geminiVoice === 'Aoede'  ? 'selected' : ''}>Bu Guru Aoede (Ramah &amp; Jelas)</option>
+              <option value="Kore"   ${state.settings.geminiVoice === 'Kore'   ? 'selected' : ''}>Kakak Kore (Tegas &amp; Ceria)</option>
+              <option value="Leda"   ${state.settings.geminiVoice === 'Leda'   ? 'selected' : ''}>Ibu Leda (Lembut)</option>
+              <option value="Zephyr" ${state.settings.geminiVoice === 'Zephyr' ? 'selected' : ''}>Kakak Zephyr (Cerah)</option>
+            </select>
+          </label>
+          <label style="font-weight:900;font-size:0.86rem;">Suara Cadangan Perangkat (id-ID)
+            <select id="set-dvoice" class="p-input" onchange="saveParentSettings()">${devVoiceOpts}</select>
+          </label>
+          <label style="font-weight:900;font-size:0.86rem;">Kecepatan Bicara
+            <select id="set-speed" class="p-input" onchange="saveParentSettings()">
+              <option value="lambat" ${state.settings.speed === 'lambat' ? 'selected' : ''}>Lambat (Pemula TK)</option>
+              <option value="normal" ${state.settings.speed === 'normal' ? 'selected' : ''}>Normal</option>
+            </select>
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="duo-btn btn-blue btn-sm" onclick="testIndonesianVoice()">🔊 Tes Suara "ba bi bu be bo"</button>
+            <button class="duo-btn btn-pink btn-sm" onclick="switchTab('stickers')">📷 Upload Stiker PNG Annisa</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:0.88rem;cursor:pointer;">
+            <input type="checkbox" id="set-light" ${state.settings.lightMode ? 'checked' : ''} onchange="saveParentSettings()" /> ☀️ Mode Terang (Light Mode)
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:0.88rem;cursor:pointer;color:var(--gold);">
+            <input type="checkbox" id="set-prev" ${state.settings.previewAll ? 'checked' : ''} onchange="saveParentSettings()" /> 🔓 Mode Pratinjau (Buka Semua 42 Tahap)
+          </label>
+        </div>
+
+        <div class="stat-card" style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="duo-btn btn-blue btn-sm" onclick="printA4Report()">🖨️ Cetak Laporan A4</button>
+          <button class="duo-btn btn-green btn-sm" onclick="exportBackup()">💾 Ekspor .JSON</button>
+          <label class="duo-btn btn-gold btn-sm" style="cursor:pointer;">
+            📂 Impor .JSON
+            <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+          </label>
+          <button id="btn-reset-safe" class="duo-btn btn-red btn-sm" onclick="safeResetData()">🗑️ Reset Progres</button>
+        </div>
+      `;
+    }
+
+    async function testIndonesianVoice() {
+      stopAllVoice();
+      const sid = speakSessionId;
+      showToast('🔊 Memutar tes suara Bahasa Indonesia...', 'salute');
+      await speakIndonesianText('ba, bi, bu, be, bo', sid);
+    }
+
+    function saveParentSettings() {
+      state.settings.childName = document.getElementById('set-name').value.trim() || 'Annisa';
+      state.settings.voiceEngine = document.getElementById('set-engine').value;
+      state.settings.geminiVoice = document.getElementById('set-gvoice').value;
+      state.settings.deviceVoiceURI = document.getElementById('set-dvoice').value;
+      state.settings.speed = document.getElementById('set-speed').value;
+      state.settings.lightMode = document.getElementById('set-light').checked;
+      state.settings.previewAll = document.getElementById('set-prev').checked;
+      document.body.classList.toggle('light-mode', state.settings.lightMode);
+      saveState();
+      showToast('✅ Pengaturan disimpan!', 'salute');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([localStorage.getItem(STORE_KEY) || '{}'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `annisa_membaca_backup_${todayStr()}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 Backup berhasil diunduh!');
+    }
+
+    function importBackup(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (typeof parsed !== 'object') throw new Error('Invalid');
+          localStorage.setItem(STORE_KEY, JSON.stringify(parsed));
+          loadState(); updateGlobalStatsUI(); renderParentPanel();
+          showToast('📂 Backup dipulihkan!', 'jump');
+        } catch (e) { showToast('⚠️ File backup tidak valid.'); }
+      };
+      r.readAsText(f);
+    }
+
+    function safeResetData() {
+      const btn = document.getElementById('btn-reset-safe');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = '⚠️ Klik Sekali Lagi untuk Reset!';
+        setTimeout(() => { resetArmed = false; if (btn) btn.textContent = '🗑️ Reset Progres'; }, 4000);
+        return;
+      }
+      localStorage.removeItem(STORE_KEY);
+      location.reload();
+    }
+
+    function printA4Report() {
+      const rows = STAGES.map(st => {
+        const done = state.completedStages.includes(st.num);
+        const cur = state.stageCursor[st.num] || 0;
+        const status = done ? 'SELESAI' : cur > 0 ? `Slide #${cur + 1}/${st.total}` : 'Belum Dimulai';
+        return `<tr><td>${st.num}</td><td>${st.title}</td><td>${st.total}</td><td>${status}</td></tr>`;
+      }).join('');
+      document.getElementById('print-area').innerHTML = `
+        <h2 style="margin:0 0 6px;">Laporan Belajar — Annisa Membaca</h2>
+        <p style="margin:0 0 10px;font-size:12px;">
+          Nama: <strong>${state.settings.childName}</strong> | Tanggal: <strong>${todayStr()}</strong> |
+          Tahap Selesai: <strong>${state.completedStages.length}/42</strong> | Bintang: <strong>${state.stars}</strong> |
+          Koleksi: <strong>${state.ownedIcons.length}/32</strong> | 7 Hari: <strong>${Math.round(get7DayTotalSec() / 60)} menit</strong>
+        </p>
+        <table><thead><tr><th>No</th><th>Nama Tahap</th><th>Slide</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+      `;
+      window.print();
+    }
+
+    /* =========================================================================
+       12. UTILITIES & SAFE INITIALIZATION (DOMContentLoaded)
+       ========================================================================= */
+    function openModal(html) {
+      document.getElementById('app-modal-card').innerHTML = html;
+      document.getElementById('app-modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('app-modal').classList.remove('open'); }
+
+    let toastTimer = null;
+    function showToast(msg, poseId = '') {
+      const t = document.getElementById('toast');
+      const stBox = document.getElementById('toast-sticker');
+      document.getElementById('toast-msg').textContent = msg;
+      if (poseId) { stBox.innerHTML = getAnnisaPoseHTML(poseId); stBox.classList.add('has-img'); }
+      else { stBox.innerHTML = ''; stBox.classList.remove('has-img'); }
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function launchConfetti() {
+      const cols = ['#58cc02', '#1cb0f6', '#ffc800', '#ff9600', '#ce82ff', '#ff6b9d'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.background = cols[i % cols.length];
+        el.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        loadState();
+        updateGlobalStatsUI();
+        switchTab('path');
+        loadStickersFromIdb();
+
+        document.addEventListener('keydown', e => {
+          if (!document.getElementById('lesson-screen').classList.contains('open')) return;
+          if (document.getElementById('app-modal').classList.contains('open')) return;
+          if (e.key === 'ArrowRight') stepLesson(1);
+          else if (e.key === 'ArrowLeft') stepLesson(-1);
+        });
+
+        let swipeX = 0;
+        const ls = document.getElementById('lesson-screen');
+        ls.addEventListener('touchstart', e => { swipeX = e.touches[0].clientX; }, { passive: true });
+        ls.addEventListener('touchend', e => {
+          if (document.getElementById('app-modal').classList.contains('open')) return;
+          const dx = e.changedTouches[0].clientX - swipeX;
+          if (Math.abs(dx) > 65) stepLesson(dx < 0 ? 1 : -1);
+        });
+      } catch (err) {
+        console.error('Init error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
