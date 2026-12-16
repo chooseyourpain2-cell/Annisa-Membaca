@@ -1,7 +1,7 @@
 {
-  "name": "Annisa Membaca",
-  "short_name": "Annisa Baca",
-  "description": "Aplikasi belajar membaca anak interaktif 100% offline dengan peta 42 tahap, 100 slide ejaan, dan suara Bahasa Indonesia.",
+  "name": "Kaka Annisa",
+  "short_name": "Kaka Annisa",
+  "description": "Yuk Belajar Membaca bersama Kaka Annisa! Aplikasi belajar membaca anak 100% offline dengan peta 42 tahap, 16 stiker lucu Kaka Annisa, dan suara Bahasa Indonesia.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
