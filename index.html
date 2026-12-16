@@ -327,7 +327,7 @@
       border-radius: 22px;
       padding: 6px 4px;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 2px;
     }
     .mob-nav-btn {
@@ -1384,6 +1384,140 @@
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
     }
 
+
+    /* ========= MENGAJI (IQRO 1-6) STYLING ========= */
+    .iqro-hero {
+      background: linear-gradient(135deg, rgba(0, 205, 156, 0.22), rgba(88, 204, 2, 0.16), rgba(255, 200, 0, 0.14));
+      border: 2.5px solid var(--teal);
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .iqro-hero img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.32));
+    }
+    .iqro-jilid-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .iqro-jilid-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.08s;
+    }
+    .iqro-jilid-btn:active { transform: translateY(2px); }
+    .iqro-jilid-btn.active {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--teal-dark);
+    }
+    .iqro-jilid-banner {
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      color: #ffffff;
+      margin-bottom: 16px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+    }
+    .iqro-bab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .iqro-bab-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+      position: relative;
+    }
+    .iqro-bab-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .iqro-bab-card.done { border-color: var(--gold); }
+    .iqro-bab-arabic-preview {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      line-height: 1.5;
+    }
+    .iqro-bab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--teal);
+    }
+    .iqro-bab-title { font-size: 15.5px; font-weight: 900; color: var(--text-main); line-height: 1.25; }
+    .iqro-bab-desc { font-size: 12px; font-weight: 700; color: var(--text-sub); line-height: 1.35; }
+
+    /* Fullscreen Iqro Reader */
+    .arabic-big {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(56px, 13vw, 108px);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--gold);
+      text-align: center;
+      padding: 6px 10px;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+    }
+    .arabic-big.long-ar {
+      font-size: clamp(34px, 7.5vw, 62px);
+      line-height: 1.7;
+    }
+    .iqro-latin-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .iqro-note-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      text-align: center;
+      max-width: 92%;
+      line-height: 1.4;
+    }
+
     /* ========= RESPONSIVE BREAKPOINTS ========= */
     @media (max-width: 1080px) {
       .app-shell { grid-template-columns: 220px minmax(0, 1fr); }
@@ -1488,6 +1622,7 @@
         </div>
       </div>
       <button class="nav-btn active" data-tab="map" onclick="switchTab('map')"><span class="nav-ico">🗺️</span> Peta Belajar</button>
+      <button class="nav-btn" data-tab="mengaji" onclick="switchTab('mengaji')"><span class="nav-ico">📖</span> Mengaji</button>
       <button class="nav-btn" data-tab="shop" onclick="switchTab('shop')"><span class="nav-ico">🛍️</span> Toko Ikon</button>
       <button class="nav-btn" data-tab="collection" onclick="switchTab('collection')"><span class="nav-ico">🏆</span> Koleksiku</button>
       <button class="nav-btn" data-tab="stickers" onclick="switchTab('stickers')"><span class="nav-ico">👗</span> Stiker Kaka (32)</button>
@@ -1503,6 +1638,23 @@
       <section id="view-map" class="view-panel active">
         <div id="resumeBannerWrap"></div>
         <div id="mapContainer"></div>
+      </section>
+
+      <!-- TAB MENGAJI: IQRO 1 - 6 LENGKAP -->
+      <section id="view-mengaji" class="view-panel">
+        <div class="iqro-hero">
+          <img id="iqroHeroImg" alt="Kaka Annisa Mengaji" />
+          <div style="flex:1; min-width:0;">
+            <span class="hero-tagline-pill" style="background:var(--teal);">🕌 MENGAJI IQRO 1 – 6 LENGKAP</span>
+            <h2 style="margin:2px 0 4px; font-size:20px; font-weight:900;">Yuk Belajar Mengaji bersama Kaka Annisa!</h2>
+            <div id="iqroProgressDesc" style="font-size:13px; font-weight:800; color:var(--text-sub);">
+              0 dari 36 bab Iqro selesai • Pilih Jilid 1 sampai 6 di bawah
+            </div>
+          </div>
+        </div>
+        <div class="iqro-jilid-tabs" id="iqroJilidTabs"></div>
+        <div id="iqroJilidBanner"></div>
+        <div class="iqro-bab-grid" id="iqroBabGrid"></div>
       </section>
 
       <!-- TAB 2: SHOP -->
@@ -1666,6 +1818,7 @@
   <!-- MOBILE FLOATING BOTTOM NAVIGATION -->
   <nav class="mobile-bottomnav">
     <button class="mob-nav-btn active" data-tab="map" onclick="switchTab('map')"><span class="ico">🗺️</span><span>Peta</span></button>
+    <button class="mob-nav-btn" data-tab="mengaji" onclick="switchTab('mengaji')"><span class="ico">📖</span><span>Mengaji</span></button>
     <button class="mob-nav-btn" data-tab="shop" onclick="switchTab('shop')"><span class="ico">🛍️</span><span>Toko</span></button>
     <button class="mob-nav-btn" data-tab="collection" onclick="switchTab('collection')"><span class="ico">🏆</span><span>Koleksi</span></button>
     <button class="mob-nav-btn" data-tab="stickers" onclick="switchTab('stickers')"><span class="ico">👗</span><span>Stiker</span></button>
@@ -1755,6 +1908,53 @@
       <button class="btn-3d btn-ghost" id="btnPrevFooter" onclick="prevSlide()">❮ Sebelumnya</button>
       <button class="btn-3d btn-pink btn-quick-voice" id="btnQuickVoice" onclick="openQuickVoiceModal()" title="Rekam & Atur Suara Ejaan">🎙️ Suara <span class="qv-dot" id="qvBtnDot"></span></button>
       <button class="btn-3d btn-green" id="btnNextFooter" onclick="nextSlide()">LANJUT ❯</button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN IQRO READER OVERLAY -->
+  <div class="lesson-overlay" id="iqroOverlay">
+    <div class="lesson-header">
+      <button class="lesson-close" onclick="closeIqroLesson()" title="Kembali ke Daftar Iqro">✕</button>
+      <div class="lesson-prog-wrap">
+        <div class="lesson-title-row">
+          <span class="lesson-stage-name" id="iqroLessonTitle" style="color:var(--teal);">Iqro 1 • Bab 1</span>
+          <span class="lesson-counter" id="iqroLessonCounter">1 / 10</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="iqroLessonBar" style="width:10%; background:linear-gradient(90deg, var(--teal), var(--green));"></div></div>
+      </div>
+      <div class="lesson-tools-top">
+        <button class="icon-circle-btn" id="btnToggleLatin" onclick="toggleIqroLatin()" title="Tampilkan/Sembunyikan Latin">🔤</button>
+      </div>
+    </div>
+
+    <div class="lesson-body" id="iqroLessonBody">
+      <div class="lesson-sticker-spotlight">
+        <img class="lesson-mascot-img" id="iqroMascotImg" alt="Kaka Annisa Mengaji" onclick="pokeIqroMascot()" />
+      </div>
+
+      <div class="slide-stage">
+        <button class="arrow-big" id="btnIqroPrevArrow" onclick="prevIqroSlide()" aria-label="Sebelumnya">❮</button>
+        <div class="word-card size-md" id="iqroWordCard" onclick="speakCurrentIqro()" title="Ketuk huruf Arab untuk mendengar bacaannya">
+          <div class="slide-badge-row">
+            <span class="slide-pill" id="iqroSlideTag">Iqro 1</span>
+            <span class="slide-pill" id="iqroSlideNum">#01</span>
+          </div>
+          <div class="arabic-big" id="iqroArabicDisplay">أَ</div>
+          <div class="iqro-latin-pill" id="iqroLatinDisplay">a</div>
+          <div class="iqro-note-pill" id="iqroNoteDisplay"></div>
+        </div>
+        <button class="arrow-big next-accent" id="btnIqroNextArrow" onclick="nextIqroSlide()" aria-label="Berikutnya">❯</button>
+      </div>
+
+      <div class="voice-controls">
+        <button class="btn-3d btn-blue" onclick="speakCurrentIqro()">🔊 Dengar Bacaan</button>
+        <button class="btn-3d btn-ghost" onclick="toggleIqroLatin()" id="btnIqroLatinText">👁️ Sembunyikan Latin</button>
+      </div>
+    </div>
+
+    <div class="lesson-footer" id="iqroLessonFooter">
+      <button class="btn-3d btn-ghost" id="btnIqroPrevFooter" onclick="prevIqroSlide()">❮ Sebelumnya</button>
+      <button class="btn-3d btn-green" id="btnIqroNextFooter" onclick="nextIqroSlide()">LANJUT ❯</button>
     </div>
   </div>
 
@@ -2262,7 +2462,9 @@
       voiceURI: '',
       voicePitch: 1.62,
       voiceRate: 0.88,
-      disabledRecKeys: {}
+      disabledRecKeys: {},
+      completedIqro: [],
+      iqroShowLatin: true
     };
 
     let state = loadState();
@@ -2275,6 +2477,7 @@
         const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
         if (typeof merged.voicePitch !== 'number' || isNaN(merged.voicePitch)) merged.voicePitch = 1.62;
         if (!merged.disabledRecKeys || typeof merged.disabledRecKeys !== 'object') merged.disabledRecKeys = {};
+        if (!Array.isArray(merged.completedIqro)) merged.completedIqro = [];
         return merged;
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -2861,6 +3064,7 @@
         b.classList.toggle('active', b.dataset.tab === tab);
       });
       if (tab === 'map') renderMap();
+      if (tab === 'mengaji') renderMengaji();
       if (tab === 'shop') renderShop();
       if (tab === 'collection') renderCollection();
       if (tab === 'stickers') renderStickers();
@@ -4205,6 +4409,710 @@
         </table>
       `;
       window.print();
+    };
+
+
+    /* =====================================================================
+       13B. MENU MENGAJI — KURIKULUM IQRO 1 SAMPAI 6 LENGKAP
+       ===================================================================== */
+    const IQRO_VOLUMES = [
+      {
+        jilid: 1,
+        title: 'Iqro 1 — Huruf Hijaiyah Fathah',
+        color: '#00CD9C', dark: '#00A37C',
+        pose: 'thanks',
+        summary: 'Mengenal 28 huruf Hijaiyah tunggal berharakat Fathah (a) dengan bacaan pendek dan jelas.',
+        babs: [
+          {
+            id: 'iq1_b1', title: 'Bab 1: Alif – Tsa (أَ بَ تَ ثَ)',
+            desc: 'Mengenal huruf أَ بَ تَ ثَ dan latihan 2–3 huruf terpisah.',
+            items: [
+              { ar: 'أَ', la: 'a', note: 'Alif fathah dibaca pendek: a' },
+              { ar: 'بَ', la: 'ba', note: 'Ba fathah bertitik satu di bawah' },
+              { ar: 'أَ بَ', la: 'a - ba', note: 'Baca cepat dan pendek, tidak dipanjangkan' },
+              { ar: 'تَ', la: 'ta', note: 'Ta fathah bertitik dua di atas' },
+              { ar: 'بَ تَ', la: 'ba - ta', note: 'Latihan 2 huruf berurutan' },
+              { ar: 'ثَ', la: 'tsa', note: 'Tsa bertitik tiga, ujung lidah lembut di ujung gigi' },
+              { ar: 'أَ بَ تَ', la: 'a - ba - ta', note: 'Latihan 3 huruf pendek' },
+              { ar: 'بَ تَ ثَ', la: 'ba - ta - tsa', note: 'Latihan 3 huruf pendek' },
+              { ar: 'ثَ بَ تَ', la: 'tsa - ba - ta', note: 'Latihan acak 3 huruf' },
+              { ar: 'تَ أَ بَ', la: 'ta - a - ba', note: 'Latihan acak 3 huruf' }
+            ]
+          },
+          {
+            id: 'iq1_b2', title: 'Bab 2: Jim – Kho (جَ حَ خَ)',
+            desc: 'Membedakan huruf جَ (titik tengah), حَ (polos), dan خَ (titik atas).',
+            items: [
+              { ar: 'جَ', la: 'ja', note: 'Jim bertitik satu di perutnya' },
+              { ar: 'حَ', la: 'ha', note: 'Ha polos, keluar bersih dari tengah tenggorokan' },
+              { ar: 'خَ', la: 'kho', note: 'Kho bertitik di atas, agak mengorok lembut' },
+              { ar: 'جَ حَ خَ', la: 'ja - ha - kho', note: 'Baca pendek dan tegas' },
+              { ar: 'بَ جَ حَ', la: 'ba - ja - ha', note: 'Gabungan dengan huruf sebelumnya' },
+              { ar: 'حَ جَ بَ', la: 'ha - ja - ba', note: 'Latihan 3 huruf' },
+              { ar: 'خَ تَ بَ', la: 'kho - ta - ba', note: 'Latihan 3 huruf' },
+              { ar: 'أَ خَ جَ', la: 'a - kho - ja', note: 'Latihan 3 huruf' }
+            ]
+          },
+          {
+            id: 'iq1_b3', title: 'Bab 3: Dal – Zai (دَ ذَ رَ زَ)',
+            desc: 'Mengenal huruf دَ ذَ رَ زَ yang tidak bisa disambung ke kiri.',
+            items: [
+              { ar: 'دَ', la: 'da', note: 'Dal tanpa titik' },
+              { ar: 'ذَ', la: 'dza', note: 'Dzal bertitik satu di atas' },
+              { ar: 'رَ', la: 'ro', note: 'Ro melengkung tanpa titik' },
+              { ar: 'زَ', la: 'za', note: 'Zai melengkung bertitik satu' },
+              { ar: 'دَ ذَ رَ زَ', la: 'da - dza - ro - za', note: 'Ucapkan pendek dan jelas' },
+              { ar: 'دَ رَ جَ', la: 'da - ro - ja', note: 'Latihan 3 huruf' },
+              { ar: 'ذَ حَ بَ', la: 'dza - ha - ba', note: 'Latihan 3 huruf' },
+              { ar: 'زَ رَ عَ', la: 'za - ro - a', note: 'Latihan 3 huruf' }
+            ]
+          },
+          {
+            id: 'iq1_b4', title: 'Bab 4: Sin – Dho (سَ شَ صَ ضَ)',
+            desc: 'Huruf bergigi سَ شَ serta huruf tebal صَ ضَ.',
+            items: [
+              { ar: 'سَ', la: 'sa', note: 'Sin polos tanpa titik' },
+              { ar: 'شَ', la: 'sya', note: 'Syin bertitik tiga di atas' },
+              { ar: 'صَ', la: 'sho', note: 'Shod tebal tanpa titik' },
+              { ar: 'ضَ', la: 'dho', note: 'Dhod tebal bertitik satu' },
+              { ar: 'سَ شَ صَ ضَ', la: 'sa - sya - sho - dho', note: 'Bedakan tipis dan tebal' },
+              { ar: 'سَ جَ دَ', la: 'sa - ja - da', note: 'Latihan 3 huruf' },
+              { ar: 'شَ رَ حَ', la: 'sya - ro - ha', note: 'Latihan 3 huruf' },
+              { ar: 'صَ بَ رَ', la: 'sho - ba - ro', note: 'Latihan 3 huruf' }
+            ]
+          },
+          {
+            id: 'iq1_b5', title: 'Bab 5: Tho – Ghoin (طَ ظَ عَ غَ)',
+            desc: 'Mengenal huruf طَ ظَ عَ غَ dan membedakan bunyinya.',
+            items: [
+              { ar: 'طَ', la: 'tho', note: 'Tho tebal tanpa titik' },
+              { ar: 'ظَ', la: 'zho', note: 'Zho tebal bertitik satu' },
+              { ar: 'عَ', la: "'a", note: 'Ain dari tengah tenggorokan' },
+              { ar: 'غَ', la: 'gho', note: 'Ghoin bertitik satu di atas' },
+              { ar: 'طَ بَ عَ', la: "tho - ba - 'a", note: 'Latihan 3 huruf' },
+              { ar: 'ظَ هَ رَ', la: 'zho - ha - ro', note: 'Latihan 3 huruf' },
+              { ar: 'غَ فَ رَ', la: 'gho - fa - ro', note: 'Latihan 3 huruf' },
+              { ar: 'عَ بَ دَ', la: "'a - ba - da", note: 'Latihan 3 huruf' }
+            ]
+          },
+          {
+            id: 'iq1_b6', title: 'Bab 6: Fa – Ya & Evaluasi Iqro 1',
+            desc: 'Huruf فَ قَ كَ لَ مَ نَ وَ هَ يَ dan latihan evaluasi Iqro 1.',
+            items: [
+              { ar: 'فَ قَ كَ', la: 'fa - qo - ka', note: 'Fa titik 1, Qof titik 2, Kaf' },
+              { ar: 'لَ مَ نَ', la: 'la - ma - na', note: 'Lam, Mim, Nun' },
+              { ar: 'وَ هَ يَ', la: 'wa - ha - ya', note: 'Waw, Ha, Ya' },
+              { ar: 'قَ رَ أَ', la: 'qo - ro - a', note: 'Evaluasi Iqro 1' },
+              { ar: 'كَ تَ بَ', la: 'ka - ta - ba', note: 'Evaluasi Iqro 1' },
+              { ar: 'نَ ظَ رَ', la: 'na - zho - ro', note: 'Evaluasi Iqro 1' },
+              { ar: 'وَ جَ دَ', la: 'wa - ja - da', note: 'Evaluasi Iqro 1' },
+              { ar: 'يَ دَ كَ', la: 'ya - da - ka', note: 'Lulus Iqro 1!' }
+            ]
+          }
+        ]
+      },
+      {
+        jilid: 2,
+        title: 'Iqro 2 — Huruf Sambung & Mad Alif',
+        color: '#1CB0F6', dark: '#1899D6',
+        pose: 'detective',
+        summary: 'Belajar membaca huruf Hijaiyah bersambung (awal, tengah, akhir) serta bacaan panjang 2 harakat (Mad Thabi’i Alif).',
+        babs: [
+          {
+            id: 'iq2_b1', title: 'Bab 1: Sambung Awal & Akhir',
+            desc: 'Mengenal perubahan bentuk huruf ب ت ث ن ي saat disambung.',
+            items: [
+              { ar: 'بَتَ', la: 'bata', note: 'Ba sambung + Ta akhir' },
+              { ar: 'تَبَ', la: 'taba', note: 'Ta sambung + Ba akhir' },
+              { ar: 'نَبَتَ', la: 'nabata', note: 'Nun + Ba + Ta bersambung' },
+              { ar: 'ثَبَتَ', la: 'tsabata', note: 'Tsa + Ba + Ta bersambung' },
+              { ar: 'بَيَنَ', la: 'bayana', note: 'Ba + Ya + Nun bersambung' },
+              { ar: 'يَتَمَ', la: 'yatama', note: 'Ya + Ta + Mim bersambung' }
+            ]
+          },
+          {
+            id: 'iq2_b2', title: 'Bab 2: Sambung ج ح خ س ش',
+            desc: 'Latihan huruf sambung Jim, Ha, Kho, Sin, dan Syin.',
+            items: [
+              { ar: 'جَحَ', la: 'jaha', note: 'Jim + Ha bersambung' },
+              { ar: 'حَجَبَ', la: 'hajaba', note: 'Ha + Jim + Ba' },
+              { ar: 'خَتَمَ', la: 'khotama', note: 'Kho + Ta + Mim' },
+              { ar: 'سَجَدَ', la: 'sajada', note: 'Sin + Jim + Dal' },
+              { ar: 'شَكَرَ', la: 'syakaro', note: 'Syin + Kaf + Ro' },
+              { ar: 'حَسَدَ', la: 'hasada', note: 'Ha + Sin + Dal' }
+            ]
+          },
+          {
+            id: 'iq2_b3', title: 'Bab 3: Sambung ع غ ف ق ك ل م',
+            desc: 'Bentuk khusus Ain, Ghoin, Kaf, Lam, dan Mim di tengah kata.',
+            items: [
+              { ar: 'عَبَدَ', la: "'abada", note: 'Ain awal + Ba + Dal' },
+              { ar: 'فَعَلَ', la: "fa'ala", note: 'Ain di tengah berbentuk segitiga' },
+              { ar: 'غَفَرَ', la: 'ghofaro', note: 'Ghoin + Fa + Ro' },
+              { ar: 'كَتَبَ', la: 'kataba', note: 'Kaf awal + Ta + Ba' },
+              { ar: 'عَلَمَ', la: "'alama", note: 'Ain + Lam + Mim' },
+              { ar: 'قَلَمَ', la: 'qolama', note: 'Qof + Lam + Mim' }
+            ]
+          },
+          {
+            id: 'iq2_b4', title: 'Bab 4: Bacaan Panjang Alif (Mad)',
+            desc: 'Fathah bertemu Alif dibaca panjang 2 harakat (ayunan).',
+            items: [
+              { ar: 'بَا', la: 'baa', note: 'Dibaca panjang 2 ketukan: baa' },
+              { ar: 'تَا ثَا', la: 'taa - tsaa', note: 'Keduanya panjang 2 ketukan' },
+              { ar: 'جَا حَا خَا', la: 'jaa - haa - khoo', note: 'Panjang rata 2 harakat' },
+              { ar: 'بَابَا', la: 'baabaa', note: 'Panjang + panjang' },
+              { ar: 'قَالَ', la: 'qoola', note: 'Qo panjang, La pendek' },
+              { ar: 'كَانَ', la: 'kaana', note: 'Ka panjang, Na pendek' }
+            ]
+          },
+          {
+            id: 'iq2_b5', title: 'Bab 5: Membedakan Pendek & Panjang',
+            desc: 'Melatih ketepatan tempo antara huruf pendek dan panjang.',
+            items: [
+              { ar: 'مَا مَلَكَ', la: 'maa malaka', note: 'Maa panjang, malaka pendek' },
+              { ar: 'تَابَ', la: 'taaba', note: 'Taa panjang, Ba pendek' },
+              { ar: 'جَاهَدَ', la: 'jaahada', note: 'Jaa panjang, hada pendek' },
+              { ar: 'صَابَرَ', la: 'shoobaro', note: 'Shoo panjang, baro pendek' },
+              { ar: 'غَافَرَ', la: 'ghoofaro', note: 'Ghoo panjang, faro pendek' },
+              { ar: 'لَا إِلٰهَ', la: 'laa ilaaha', note: 'Fathah tegak juga dibaca panjang' }
+            ]
+          },
+          {
+            id: 'iq2_b6', title: 'Bab 6: Evaluasi Iqro 2',
+            desc: 'Latihan kalimat sambung pendek-panjang sebagai ujian Iqro 2.',
+            items: [
+              { ar: 'وَمَا كَسَبَ', la: 'wamaa kasaba', note: 'Evaluasi Iqro 2' },
+              { ar: 'قَالَ لَهَا', la: 'qoola lahaa', note: 'Evaluasi Iqro 2' },
+              { ar: 'فَكَانَ', la: 'fakaana', note: 'Evaluasi Iqro 2' },
+              { ar: 'سَلَامَا', la: 'salaamaa', note: 'Evaluasi Iqro 2' },
+              { ar: 'كِتَابَا', la: 'kitaabaa', note: 'Evaluasi Iqro 2' },
+              { ar: 'ذٰلِكَ كِتَابَ', la: 'dzaalika kitaaba', note: 'Lulus Iqro 2!' }
+            ]
+          }
+        ]
+      },
+      {
+        jilid: 3,
+        title: 'Iqro 3 — Kasrah (i) & Dhammah (u)',
+        color: '#CE82FF', dark: '#A560E8',
+        pose: 'sing',
+        summary: 'Mengenal harakat Kasrah (i), Dhammah (u), serta bacaan panjang Ya Sukun (ii) dan Waw Sukun (uu).',
+        babs: [
+          {
+            id: 'iq3_b1', title: 'Bab 1: Harakat Kasrah (ـِ)',
+            desc: 'Tanda garis di bawah huruf dibaca bunyi "i" pendek.',
+            items: [
+              { ar: 'إِ بِ تِ ثِ', la: 'i - bi - ti - tsi', note: 'Kasrah dibaca pendek: i' },
+              { ar: 'جِ حِ خِ', la: 'ji - hi - khi', note: 'Latihan Kasrah' },
+              { ar: 'بِهِ', la: 'bihi', note: 'Ba kasrah + Ha kasrah' },
+              { ar: 'عَلِمَ', la: "'alima", note: 'Gabungan Fathah & Kasrah' },
+              { ar: 'سَمِعَ', la: "sami'a", note: 'Gabungan Fathah & Kasrah' },
+              { ar: 'شَهِدَ', la: 'syahida', note: 'Gabungan Fathah & Kasrah' }
+            ]
+          },
+          {
+            id: 'iq3_b2', title: 'Bab 2: Kasrah Panjang (ـِيْ)',
+            desc: 'Kasrah bertemu Ya Sukun atau kasrah tegak dibaca panjang 2 harakat.',
+            items: [
+              { ar: 'بِيْ تِيْ ثِيْ', la: 'bii - tii - tsii', note: 'Dibaca panjang 2 ketukan' },
+              { ar: 'فِيْهِ', la: 'fiihi', note: 'Fii panjang, Hi pendek' },
+              { ar: 'كَبِيْرَ', la: 'kabiiro', note: 'Bii panjang 2 harakat' },
+              { ar: 'سَمِيْعَ', la: "samii'a", note: 'Mii panjang 2 harakat' },
+              { ar: 'عَلِيْمَ', la: "'aliima", note: 'Lii panjang 2 harakat' },
+              { ar: 'رَحِيْمَ', la: 'rohiima', note: 'Hii panjang 2 harakat' }
+            ]
+          },
+          {
+            id: 'iq3_b3', title: 'Bab 3: Harakat Dhammah (ـُ)',
+            desc: 'Tanda seperti koma di atas huruf dibaca bunyi "u" pendek.',
+            items: [
+              { ar: 'أُ بُ تُ ثُ', la: 'u - bu - tu - tsu', note: 'Dhammah dibaca pendek: u' },
+              { ar: 'كُتِبَ', la: 'kutiba', note: 'Dhammah + Kasrah + Fathah' },
+              { ar: 'خُلِقَ', la: 'khuliqo', note: 'Latihan 3 harakat' },
+              { ar: 'رُسُلُ', la: 'rusulu', note: 'Semua berharakat Dhammah' },
+              { ar: 'يَعْلَمُ', la: "ya'lamu", note: 'Latihan Dhammah di akhir' },
+              { ar: 'نَعْبُدُ', la: "na'budu", note: 'Latihan Dhammah' }
+            ]
+          },
+          {
+            id: 'iq3_b4', title: 'Bab 4: Dhammah Panjang (ـُوْ)',
+            desc: 'Dhammah bertemu Waw Sukun dibaca panjang 2 harakat.',
+            items: [
+              { ar: 'بُوْ تُوْ ثُوْ', la: 'buu - tuu - tsuu', note: 'Dibaca panjang 2 ketukan' },
+              { ar: 'رَسُوْلُ', la: 'rosuulu', note: 'Suu panjang 2 harakat' },
+              { ar: 'غَفُوْرُ', la: 'ghofuuru', note: 'Fuu panjang 2 harakat' },
+              { ar: 'شَكُوْرُ', la: 'syakuuru', note: 'Kuu panjang 2 harakat' },
+              { ar: 'يَقُوْلُ', la: 'yaquulu', note: 'Quu panjang 2 harakat' },
+              { ar: 'نُوْرُهُ', la: 'nuuruhu', note: 'Nuu panjang, ruhu pendek' }
+            ]
+          },
+          {
+            id: 'iq3_b5', title: 'Bab 5: Gabungan Fathah, Kasrah, Dhammah',
+            desc: 'Latihan kelancaran membaca 3 harakat pendek & panjang.',
+            items: [
+              { ar: 'لَهُ مُلْكُ', la: 'lahu mulku', note: 'Perhatikan harakat tiap huruf' },
+              { ar: 'فِيْ قُلُوْبِهِمْ', la: 'fii quluubihim', note: 'Fii dan Luu panjang' },
+              { ar: 'يُؤْمِنُوْنَ', la: "yu'minuuna", note: 'Nuu panjang 2 harakat' },
+              { ar: 'خَالِدِيْنَ', la: 'khoolidiina', note: 'Khoo dan Dii panjang' },
+              { ar: 'صَالِحِيْنَ', la: 'shoolihiina', note: 'Shoo dan Hii panjang' },
+              { ar: 'تَعْمَلُوْنَ', la: "ta'maluuna", note: 'Luu panjang 2 harakat' }
+            ]
+          },
+          {
+            id: 'iq3_b6', title: 'Bab 6: Evaluasi Iqro 3',
+            desc: 'Ujian kelancaran harakat a-i-u pendek & panjang Iqro 3.',
+            items: [
+              { ar: 'مَالِكِ يَوْمِ', la: 'maaliki yaumi', note: 'Evaluasi Iqro 3' },
+              { ar: 'سَمِيْعُ عَلِيْمُ', la: "samii'u 'aliimu", note: 'Evaluasi Iqro 3' },
+              { ar: 'غَفُوْرُ رَحِيْمُ', la: 'ghofuuru rohiimu', note: 'Evaluasi Iqro 3' },
+              { ar: 'كِتَابُ مُبِيْنُ', la: 'kitaabu mubiinu', note: 'Evaluasi Iqro 3' },
+              { ar: 'رَسُوْلُ كَرِيْمُ', la: 'rosuulu kariimu', note: 'Evaluasi Iqro 3' },
+              { ar: 'الْحَمْدُ لِلّٰهِ', la: 'alhamdu lillaahi', note: 'Lulus Iqro 3!' }
+            ]
+          }
+        ]
+      },
+      {
+        jilid: 4,
+        title: 'Iqro 4 — Tanwin, Sukun & Qalqalah',
+        color: '#FF9600', dark: '#CC7800',
+        pose: 'cheer',
+        summary: 'Mengenal Tanwin (an-in-un), tanda mati Sukun, huruf Lin (ai-au), dan pantulan Qalqalah (ب ج د ط ق).',
+        babs: [
+          {
+            id: 'iq4_b1', title: 'Bab 1: Tanwin (ـً ـٍ ـٌ)',
+            desc: 'Fathatain (an), Kasratain (in), dan Dhammatain (un).',
+            items: [
+              { ar: 'بً بٍ بٌ', la: 'ban - bin - bun', note: 'Tanwin berbunyi akhiran "n"' },
+              { ar: 'تً تٍ تٌ', la: 'tan - tin - tun', note: 'An - In - Un' },
+              { ar: 'كِتَابًا', la: 'kitaaban', note: 'Fathatain dibaca an' },
+              { ar: 'لَهَبٍ', la: 'lahabin', note: 'Kasratain dibaca in' },
+              { ar: 'أَحَدٌ', la: 'ahadun', note: 'Dhammatain dibaca un' },
+              { ar: 'عَلِيْمٌ حَكِيْمٌ', la: "'aliimun hakiimun", note: 'Latihan Dhammatain' }
+            ]
+          },
+          {
+            id: 'iq4_b2', title: 'Bab 2: Huruf Sukun (ـْ) Dasar',
+            desc: 'Tanda sukun mematikan bunyi huruf dengan jelas, tidak memantul.',
+            items: [
+              { ar: 'أَمْ لَمْ كَمْ', la: 'am - lam - kam', note: 'Mim sukun dibaca jelas rapat' },
+              { ar: 'مِنْ عَنْ أَنْ', la: "min - 'an - an", note: 'Nun sukun dibaca jelas' },
+              { ar: 'أَلَمْ نَشْرَحْ', la: 'alam nasyroh', note: 'Latihan beberapa sukun' },
+              { ar: 'يَعْلَمُ', la: "ya'lamu", note: 'Ain sukun tidak memantul' },
+              { ar: 'اِهْدِنَا', la: 'ihdinaa', note: 'Ha sukun jelas' },
+              { ar: 'أَنْعَمْتَ', la: "an'amta", note: 'Nun & Mim sukun jelas' }
+            ]
+          },
+          {
+            id: 'iq4_b3', title: 'Bab 3: Huruf Lin (ـَيْ & ـَوْ)',
+            desc: 'Fathah bertemu Ya Sukun (ai) dan Waw Sukun (au) dibaca lunak.',
+            items: [
+              { ar: 'بَيْ تَيْ خَيْ', la: 'bai - tai - khoi', note: 'Fathah + Ya Sukun = ai' },
+              { ar: 'بَوْ تَوْ خَوْ', la: 'bau - tau - khou', note: 'Fathah + Waw Sukun = au' },
+              { ar: 'يَوْمَ', la: 'yauma', note: 'Lunak, tidak diputus' },
+              { ar: 'خَوْفٌ', la: 'khoufun', note: 'Waw sukun lunak' },
+              { ar: 'بَيْتٍ', la: 'baitin', note: 'Ya sukun lunak' },
+              { ar: 'عَلَيْهِمْ', la: "'alaihim", note: 'Latihan Lin dalam kata' }
+            ]
+          },
+          {
+            id: 'iq4_b4', title: 'Bab 4: Pantulan Qalqalah (ب ج د ط ق)',
+            desc: '5 huruf Qalqalah (Ba-Ju-Di-To-Qo) memantul ringan saat sukun.',
+            items: [
+              { ar: 'أَبْ أَجْ أَدْ', la: 'ab(e) - aj(e) - ad(e)', note: 'Pantulkan ringan dan jelas' },
+              { ar: 'أَطْ أَقْ', la: 'ath(o) - aq(o)', note: 'Pantulan huruf tebal' },
+              { ar: 'يَخْلُقُ / يَقْرَأُ', la: 'yaqro-u', note: 'Qof sukun memantul' },
+              { ar: 'لَقَدْ خَلَقْنَا', la: 'laqod kholaqnaa', note: 'Dal & Qof memantul' },
+              { ar: 'أَجْرًا', la: 'ajron', note: 'Jim sukun memantul' },
+              { ar: 'وَتَبَّ / يَدْخُلُوْنَ', la: 'yadkhuluuna', note: 'Dal sukun memantul' }
+            ]
+          },
+          {
+            id: 'iq4_b5', title: 'Bab 5: Membedakan Sukun Halus & Qalqalah',
+            desc: 'Jangan memantulkan huruf selain 5 huruf Qalqalah.',
+            items: [
+              { ar: 'تَمْشِيْ', la: 'tamsyii', note: 'Mim tidak memantul' },
+              { ar: 'يَغْفِرُ', la: 'yaghfiru', note: 'Ghoin tidak memantul' },
+              { ar: 'اِقْرَأْ بِاسْمِ', la: 'iqro bismi', note: 'Qof memantul, Sin tidak' },
+              { ar: 'مِنْ خَوْفٍ', la: 'min khoufin', note: 'Izhar Halqi jelas' },
+              { ar: 'فَصَلِّ لِرَبِّكَ', la: 'fasholli lirobbika', note: 'Latihan kalimat pendek' },
+              { ar: 'وَالْعَصْرِ', la: "wal 'ashri", note: 'Lam & Shod sukun jelas' }
+            ]
+          },
+          {
+            id: 'iq4_b6', title: 'Bab 6: Evaluasi Iqro 4',
+            desc: 'Ujian membaca Tanwin, Sukun, Lin, dan Qalqalah dengan tepat.',
+            items: [
+              { ar: 'قُلْ هُوَ اللّٰهُ أَحَدٌ', la: 'qul huwalloohu ahadun', note: 'Evaluasi Iqro 4' },
+              { ar: 'لَمْ يَلِدْ وَلَمْ يُوْلَدْ', la: 'lam yalid walam yuulad', note: 'Dal sukun Qalqalah' },
+              { ar: 'أَلَمْ تَرَ كَيْفَ', la: 'alam taro kaifa', note: 'Evaluasi Iqro 4' },
+              { ar: 'فِيْ أَحْسَنِ تَقْوِيْمٍ', la: 'fii ahsani taqwiimin', note: 'Qof Qalqalah' },
+              { ar: 'خَيْرٌ وَأَبْقٰى', la: 'khoirun wa abqoo', note: 'Ba Qalqalah' },
+              { ar: 'سَلَامٌ هِيَ', la: 'salaamun hiya', note: 'Lulus Iqro 4!' }
+            ]
+          }
+        ]
+      },
+      {
+        jilid: 5,
+        title: 'Iqro 5 — Alif Lam, Tasydid & Idgham',
+        color: '#FF6B9D', dark: '#D9487B',
+        pose: 'idea',
+        summary: 'Mengenal Alif Lam Qamariyah/Syamsiyah, Tasydid (tekan), Ghunnah (dengung), Idgham, dan cara berhenti (Waqaf).',
+        babs: [
+          {
+            id: 'iq5_b1', title: 'Bab 1: Alif Lam Qamariyah (الْ)',
+            desc: 'Lam bertanda sukun dibaca jelas "al-" saat bertemu huruf Qamariyah.',
+            items: [
+              { ar: 'الْحَمْدُ', la: 'al-hamdu', note: 'Lam dibaca jelas' },
+              { ar: 'الْكِتَابُ', la: 'al-kitaabu', note: 'Lam dibaca jelas' },
+              { ar: 'الْقَمَرُ', la: 'al-qomaru', note: 'Lam dibaca jelas' },
+              { ar: 'الْعَالَمِيْنَ', la: "al-'aalamiina", note: 'Lam dibaca jelas' },
+              { ar: 'وَالْفَجْرِ', la: 'wal-fajri', note: 'Langsung masuk ke Lam sukun' },
+              { ar: 'بِالْحَقِّ', la: 'bil-haqqi', note: 'Langsung masuk ke Lam sukun' }
+            ]
+          },
+          {
+            id: 'iq5_b2', title: 'Bab 2: Tasydid (ـّ) & Syamsiyah',
+            desc: 'Tanda Tasydid dibaca dobel/ditekan; pada Al-Syamsiyah, Lam tidak dibaca.',
+            items: [
+              { ar: 'رَبِّ رَبُّ', la: 'robbi - robbu', note: 'Huruf Ba ditekan dobel' },
+              { ar: 'الشَّمْسُ', la: 'asy-syamsu', note: 'Alif langsung masuk ke Syin' },
+              { ar: 'الرَّحْمٰنُ', la: 'ar-rohmaanu', note: 'Alif langsung masuk ke Ro' },
+              { ar: 'الرَّحِيْمُ', la: 'ar-rohiimu', note: 'Alif langsung masuk ke Ro' },
+              { ar: 'الصِّرَاطَ', la: 'ash-shirootho', note: 'Alif langsung masuk ke Shod' },
+              { ar: 'إِيَّاكَ نَعْبُدُ', la: "iyyaaka na'budu", note: 'Ya bertasydid ditekan' }
+            ]
+          },
+          {
+            id: 'iq5_b3', title: 'Bab 3: Ghunnah (نّ & مّ)',
+            desc: 'Nun Tasydid dan Mim Tasydid wajib didengungkan 2 harakat.',
+            items: [
+              { ar: 'إِنَّ', la: 'innna', note: 'Dengungkan di hidung 2 ketukan' },
+              { ar: 'ثُمَّ', la: 'tsummma', note: 'Mim tasydid berdengung 2 ketukan' },
+              { ar: 'عَمَّ يَتَسَاءَلُوْنَ', la: "'ammma yatasaa-aluuna", note: 'Ghunnah pada Mim' },
+              { ar: 'مِنَ الْجِنَّةِ', la: 'minal jinnnati', note: 'Ghunnah pada Nun' },
+              { ar: 'النَّاسِ', la: 'annnaasi', note: 'Syamsiyah + Ghunnah' },
+              { ar: 'إِنَّا أَعْطَيْنَاكَ', la: "innnaa a'thoinaaka", note: 'Dengung mantap' }
+            ]
+          },
+          {
+            id: 'iq5_b4', title: 'Bab 4: Idgham Bighunnah & Bilaghunnah',
+            desc: 'Nun sukun/tanwin melebur ke ي ن م و (dengung) dan ل ر (tanpa dengung).',
+            items: [
+              { ar: 'مَنْ يَقُوْلُ', la: 'may-yaquulu', note: 'Idgham Bighunnah (berdengung)' },
+              { ar: 'مِنْ نِعْمَةٍ', la: "min-ni'matin", note: 'Idgham Bighunnah (berdengung)' },
+              { ar: 'مِنْ مَاءٍ', la: 'mim-maa-in', note: 'Idgham Bighunnah (berdengung)' },
+              { ar: 'مِنْ وَالٍ', la: 'miw-waalin', note: 'Idgham Bighunnah (berdengung)' },
+              { ar: 'مِنْ لَدُنْهُ', la: 'mil-ladunhu', note: 'Idgham Bilaghunnah (tanpa dengung)' },
+              { ar: 'مِنْ رَبِّهِمْ', la: 'mir-robbihim', note: 'Idgham Bilaghunnah (tanpa dengung)' }
+            ]
+          },
+          {
+            id: 'iq5_b5', title: 'Bab 5: Cara Berhenti (Waqaf)',
+            desc: 'Huruf terakhir disukunkan saat berhenti; Fathatain menjadi panjang 2 harakat (Mad Iwadh).',
+            items: [
+              { ar: 'الْعَالَمِيْنَ ← الْعَالَمِيْنْ', la: "al-'aalamiin", note: 'Berhenti: huruf akhir dimatikan' },
+              { ar: 'غَفُوْرًا ← غَفُوْرَا', la: 'ghofuuroo', note: 'Mad Iwadh: fathatain jadi panjang' },
+              { ar: 'عَلِيْمًا ← عَلِيْمَا', la: "'aliimaa", note: 'Mad Iwadh dibaca panjang 2 harakat' },
+              { ar: 'رَحْمَةٌ ← رَحْمَهْ', la: 'rohmah', note: 'Ta Marbuthah (ة) jadi Ha sukun' },
+              { ar: 'الْقَارِعَةُ ← الْقَارِعَهْ', la: "al-qoori'ah", note: 'Berhenti pada Ta Marbuthah' },
+              { ar: 'لَفِيْ خُسْرٍ ← خُسْرْ', la: 'lafii khusr', note: 'Waqaf pada akhir ayat' }
+            ]
+          },
+          {
+            id: 'iq5_b6', title: 'Bab 6: Evaluasi Iqro 5',
+            desc: 'Latihan membaca potongan ayat dengan Tasydid, Ghunnah, & Waqaf.',
+            items: [
+              { ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', la: 'bismillaahir-rohmaanir-rohiim', note: 'Basmalah lengkap' },
+              { ar: 'إِنَّ الْإِنْسَانَ لَفِيْ خُسْرٍ', la: 'innal insaana lafii khusr', note: 'Evaluasi Iqro 5' },
+              { ar: 'إِنَّ رَبَّهُمْ بِهِمْ', la: 'inna robbahum bihim', note: 'Evaluasi Iqro 5' },
+              { ar: 'وَالضُّحٰى وَاللَّيْلِ', la: 'wadh-dhuhaa wal-laili', note: 'Evaluasi Iqro 5' },
+              { ar: 'فَأَمَّا الْيَتِيْمَ', la: 'fa-ammal yatiima', note: 'Evaluasi Iqro 5' },
+              { ar: 'وَرَفَعْنَا لَكَ ذِكْرَكَ', la: "wa rofa'naa laka dzikrok", note: 'Lulus Iqro 5!' }
+            ]
+          }
+        ]
+      },
+      {
+        jilid: 6,
+        title: 'Iqro 6 — Tajwid Lengkap & Al-Qur’an',
+        color: '#FFB800', dark: '#CC9200',
+        pose: 'trophy',
+        summary: 'Menyempurnakan Iqlab, Ikhfa Haqiqi, Mad Panjang, Huruf Muqatha’ah, dan membaca surat pendek Al-Qur’an.',
+        babs: [
+          {
+            id: 'iq6_b1', title: 'Bab 1: Iqlab (نْ / تنوين + ب)',
+            desc: 'Nun sukun atau tanwin bertemu Ba berubah bunyi menjadi Mim dengung.',
+            items: [
+              { ar: 'مِنْ بَعْدِ', la: "mim-ba'di", note: 'Nun sukun + Ba dibaca Mim dengung' },
+              { ar: 'أَنْبِئْهُمْ', la: 'ambi-hum', note: 'Iqlab dalam satu kata' },
+              { ar: 'سَمِيْعٌ بَصِيْرٌ', la: "samii'um-bashiir", note: 'Tanwin + Ba dibaca Mim dengung' },
+              { ar: 'لَيُنْبَذَنَّ', la: 'layum-badzanna', note: 'Iqlab + Ghunnah' },
+              { ar: 'عَلِيْمٌ بِذَاتِ', la: "'aliimum-bidzaati", note: 'Tanwin bertemu Ba' }
+            ]
+          },
+          {
+            id: 'iq6_b2', title: 'Bab 2: Ikhfa Haqiqi (Samar Dengung)',
+            desc: 'Nun sukun/tanwin bertemu 15 huruf Ikhfa dibaca samar berdengung 2 harakat.',
+            items: [
+              { ar: 'مِنْ قَبْلُ', la: 'ming-qoblu', note: 'Samar mengarah ke Qof (tebal)' },
+              { ar: 'مِنْ تَحْتِهَا', la: 'min-tahtihaa', note: 'Samar mengarah ke Ta' },
+              { ar: 'أَنْتُمْ', la: 'an-tum', note: 'Ikhfa Haqiqi dalam satu kata' },
+              { ar: 'الْإِنْسَانُ', la: 'al-insaanu', note: 'Samar mengarah ke Sin' },
+              { ar: 'مِنْ شَرِّ', la: 'min-syarri', note: 'Samar mengarah ke Syin' },
+              { ar: 'كُنْتُمْ', la: 'kun-tum', note: 'Dengung samar 2 harakat' }
+            ]
+          },
+          {
+            id: 'iq6_b3', title: 'Bab 3: Mad Panjang (4–6 Harakat)',
+            desc: 'Tanda bendera (~) dibaca panjang 4–5 harakat (Mad Wajib/Jaiz) atau 6 harakat (Mad Lazim).',
+            items: [
+              { ar: 'جَاءَ', la: 'jaaaa-a', note: 'Mad Wajib Muttashil (4–5 harakat)' },
+              { ar: 'إِنَّا أَنْزَلْنَاهُ', la: 'innaaaa anzalnaahu', note: 'Mad Jaiz Munfashil (4–5 harakat)' },
+              { ar: 'وَلَا الضَّالِّيْنَ', la: 'waladh-dhoooooolliin', note: 'Mad Lazim Mutsaqqal (6 harakat)' },
+              { ar: 'الٓمٓ', la: 'alif laaaam-miiiim', note: 'Huruf Muqatha’ah awal Al-Baqarah' },
+              { ar: 'يٰسٓ', la: 'yaa siiiiin', note: 'Huruf Muqatha’ah Surat Yasin' },
+              { ar: 'طٰهٰ', la: 'thoo haa', note: 'Huruf Muqatha’ah (2 harakat)' }
+            ]
+          },
+          {
+            id: 'iq6_b4', title: 'Bab 4: Latihan Surat Al-Fatihah',
+            desc: 'Praktik membaca Al-Fatihah ayat 1–7 sesuai kaidah Iqro 1–6.',
+            items: [
+              { ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', la: 'bismillaahir-rohmaanir-rohiim', note: 'Al-Fatihah Ayat 1' },
+              { ar: 'الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', la: "alhamdu lillaahi robbil 'aalamiin", note: 'Al-Fatihah Ayat 2' },
+              { ar: 'الرَّحْمٰنِ الرَّحِيْمِ', la: 'ar-rohmaanir-rohiim', note: 'Al-Fatihah Ayat 3' },
+              { ar: 'مَالِكِ يَوْمِ الدِّيْنِ', la: 'maaliki yaumid-diin', note: 'Al-Fatihah Ayat 4' },
+              { ar: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ', la: "iyyaaka na'budu wa iyyaaka nasta'iin", note: 'Al-Fatihah Ayat 5' },
+              { ar: 'اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ', la: 'ihdinash-shiroothol mustaqiim', note: 'Al-Fatihah Ayat 6' },
+              { ar: 'صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ', la: "shiroothol-ladziina an'amta 'alaihim ghoiril maghdhuubi 'alaihim waladh-dhooolliin", note: 'Al-Fatihah Ayat 7' }
+            ]
+          },
+          {
+            id: 'iq6_b5', title: 'Bab 5: Latihan Surat Al-Ikhlas',
+            desc: 'Praktik Qalqalah & Waqaf pada Surat Al-Ikhlas.',
+            items: [
+              { ar: 'قُلْ هُوَ اللّٰهُ أَحَدٌ', la: 'qul huwalloohu ahad', note: 'Al-Ikhlas Ayat 1 (Dal Qalqalah)' },
+              { ar: 'اللّٰهُ الصَّمَدُ', la: 'alloohush-shomad', note: 'Al-Ikhlas Ayat 2 (Dal Qalqalah)' },
+              { ar: 'لَمْ يَلِدْ وَلَمْ يُوْلَدْ', la: 'lam yalid walam yuulad', note: 'Al-Ikhlas Ayat 3' },
+              { ar: 'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', la: 'walam yakul-lahu kufuwan ahad', note: 'Al-Ikhlas Ayat 4 (Idgham Bilaghunnah)' }
+            ]
+          },
+          {
+            id: 'iq6_b6', title: 'Bab 6: Khatam Iqro 6 (An-Nas)',
+            desc: 'Latihan Ghunnah & Ikhfa pada Surat An-Nas — siap masuk Al-Qur’an!',
+            items: [
+              { ar: 'قُلْ أَعُوْذُ بِرَبِّ النَّاسِ', la: "qul a'uudzu birobbin-naas", note: 'An-Nas Ayat 1 (Ghunnah)' },
+              { ar: 'مَلِكِ النَّاسِ', la: 'malikin-naas', note: 'An-Nas Ayat 2' },
+              { ar: 'إِلٰهِ النَّاسِ', la: 'ilaahin-naas', note: 'An-Nas Ayat 3' },
+              { ar: 'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ', la: 'min-syarril waswaasil khonnaas', note: 'An-Nas Ayat 4 (Ikhfa + Ghunnah)' },
+              { ar: 'الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ', la: 'alladzii yuwaswisu fii shuduurin-naas', note: 'An-Nas Ayat 5' },
+              { ar: 'مِنَ الْجِنَّةِ وَالنَّاسِ', la: 'minal jinnati wan-naas', note: 'Alhamdulillah, Khatam Iqro 1–6!' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeIqroJilid = 1;
+    let curIqroBab = null;
+    let curIqroVol = null;
+    let curIqroIdx = 0;
+
+    function getTotalIqroBabs() {
+      return IQRO_VOLUMES.reduce((acc, v) => acc + v.babs.length, 0);
+    }
+
+    function renderMengaji() {
+      const heroImg = document.getElementById('iqroHeroImg');
+      if (heroImg) heroImg.src = getStickerSrc('thanks');
+
+      const totalBabs = getTotalIqroBabs();
+      const doneBabs = (state.completedIqro || []).length;
+      const descEl = document.getElementById('iqroProgressDesc');
+      if (descEl) {
+        descEl.textContent = `${doneBabs} dari ${totalBabs} bab Iqro selesai • Pilih Jilid 1 sampai 6 di bawah`;
+      }
+
+      const tabsEl = document.getElementById('iqroJilidTabs');
+      tabsEl.innerHTML = '';
+      IQRO_VOLUMES.forEach(vol => {
+        const volDone = vol.babs.filter(b => (state.completedIqro || []).includes(b.id)).length;
+        const b = document.createElement('button');
+        b.className = 'iqro-jilid-btn' + (activeIqroJilid === vol.jilid ? ' active' : '');
+        b.textContent = `📖 Iqro ${vol.jilid} (${volDone}/${vol.babs.length})`;
+        b.onclick = () => { playSfx('tap'); activeIqroJilid = vol.jilid; renderMengaji(); };
+        tabsEl.appendChild(b);
+      });
+
+      const vol = IQRO_VOLUMES.find(v => v.jilid === activeIqroJilid) || IQRO_VOLUMES[0];
+      const bannerEl = document.getElementById('iqroJilidBanner');
+      bannerEl.innerHTML = `
+        <div class="iqro-jilid-banner" style="background:linear-gradient(135deg, ${vol.color}, ${vol.dark});">
+          <div class="unit-kicker">JILID ${vol.jilid} DARI 6 • IQRO LENGKAP</div>
+          <div class="unit-title">${vol.title}</div>
+          <div style="font-size:13px; font-weight:700; margin-top:6px; opacity:0.95;">${vol.summary}</div>
+        </div>
+      `;
+
+      const gridEl = document.getElementById('iqroBabGrid');
+      gridEl.innerHTML = '';
+      vol.babs.forEach((bab, idx) => {
+        const isDone = (state.completedIqro || []).includes(bab.id);
+        const card = document.createElement('div');
+        card.className = 'iqro-bab-card' + (isDone ? ' done' : '');
+        const previewAr = bab.items[0] ? bab.items[0].ar : 'أَ';
+        card.innerHTML = `
+          <div class="iqro-bab-top">
+            <span>IQRO ${vol.jilid} • ${bab.items.length} LATIHAN</span>
+            <span>${isDone ? '⭐ Selesai' : '▶️ Mulai'}</span>
+          </div>
+          <div class="iqro-bab-arabic-preview">${previewAr}</div>
+          <div class="iqro-bab-title">${bab.title}</div>
+          <div class="iqro-bab-desc">${bab.desc}</div>
+        `;
+        card.onclick = () => { playSfx('toengNext'); startIqroBab(vol.jilid, bab.id); };
+        gridEl.appendChild(card);
+      });
+    }
+
+    window.startIqroBab = function (jilid, babId) {
+      stopSpeech();
+      const vol = IQRO_VOLUMES.find(v => v.jilid === jilid);
+      if (!vol) return;
+      const bab = vol.babs.find(b => b.id === babId);
+      if (!bab) return;
+      curIqroVol = vol;
+      curIqroBab = bab;
+      curIqroIdx = 0;
+      document.getElementById('iqroOverlay').classList.add('open');
+      renderCurrentIqroSlide(false);
+    };
+
+    window.closeIqroLesson = function () {
+      stopSpeech();
+      document.getElementById('iqroOverlay').classList.remove('open');
+      renderMengaji();
+    };
+
+    window.pokeIqroMascot = function () {
+      playSfx('toengNext');
+      const img = document.getElementById('iqroMascotImg');
+      const randSlot = STICKER_SLOTS[Math.floor(Math.random() * STICKER_SLOTS.length)];
+      img.src = getStickerSrc(randSlot.id);
+      popElement(img);
+      showToast('MasyaAllah! Semangat terus mengaji Iqro bersama Kaka Annisa!', randSlot.id);
+    };
+
+    function renderCurrentIqroSlide(animate) {
+      stopSpeech();
+      if (!curIqroBab || !curIqroVol) return;
+      const item = curIqroBab.items[curIqroIdx];
+      const total = curIqroBab.items.length;
+
+      document.getElementById('iqroLessonTitle').textContent = `Iqro ${curIqroVol.jilid} • ${curIqroBab.title}`;
+      document.getElementById('iqroLessonCounter').textContent = `${curIqroIdx + 1} / ${total}`;
+      document.getElementById('iqroLessonBar').style.width = Math.round(((curIqroIdx + 1) / total) * 100) + '%';
+
+      document.getElementById('iqroSlideTag').textContent = `Iqro ${curIqroVol.jilid}`;
+      document.getElementById('iqroSlideNum').textContent = '#' + String(curIqroIdx + 1).padStart(2, '0');
+
+      const arEl = document.getElementById('iqroArabicDisplay');
+      arEl.textContent = item.ar;
+      arEl.classList.toggle('long-ar', item.ar.length >= 14);
+
+      const latEl = document.getElementById('iqroLatinDisplay');
+      latEl.textContent = item.la;
+      latEl.style.display = state.iqroShowLatin === false ? 'none' : 'inline-block';
+
+      const latBtn = document.getElementById('btnIqroLatinText');
+      if (latBtn) latBtn.textContent = state.iqroShowLatin === false ? '👁️ Tampilkan Latin' : '👁️ Sembunyikan Latin';
+
+      document.getElementById('iqroNoteDisplay').textContent = item.note || '';
+
+      const poseId = LESSON_CYCLE_POSES[(curIqroVol.jilid * 3 + curIqroIdx) % LESSON_CYCLE_POSES.length];
+      const mImg = document.getElementById('iqroMascotImg');
+      mImg.src = getStickerSrc(poseId);
+      if (animate) popElement(mImg);
+
+      const isFirst = curIqroIdx === 0;
+      const isLast = curIqroIdx === total - 1;
+      document.getElementById('btnIqroPrevArrow').disabled = isFirst;
+      document.getElementById('btnIqroPrevFooter').disabled = isFirst;
+      document.getElementById('btnIqroNextFooter').textContent = isLast ? 'SELESAI BAB 🎉' : 'LANJUT ❯';
+    }
+
+    window.toggleIqroLatin = function () {
+      state.iqroShowLatin = state.iqroShowLatin === false ? true : false;
+      saveState();
+      renderCurrentIqroSlide(false);
+    };
+
+    window.speakCurrentIqro = function () {
+      stopSpeech();
+      if (!curIqroBab) return;
+      const item = curIqroBab.items[curIqroIdx];
+      if (!item) return;
+      const card = document.getElementById('iqroWordCard');
+      card.classList.add('speaking');
+      const mImg = document.getElementById('iqroMascotImg');
+      mImg.src = getStickerSrc('sing');
+      popElement(mImg);
+
+      // Prefer Arabic voice (ar-SA / ar) if available on device, otherwise Indonesian phonetic reading of Latin
+      const allV = ('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : [];
+      const arVoice = allV.find(v => /^ar([-_]|$)/i.test(v.lang || '') || /arab/i.test(v.name || ''));
+
+      if (arVoice && 'speechSynthesis' in window) {
+        const cleanAr = item.ar.split('←')[0].split('/')[0].trim();
+        const utt = new SpeechSynthesisUtterance(cleanAr);
+        utt.voice = arVoice;
+        utt.lang = arVoice.lang || 'ar-SA';
+        utt.rate = Math.max(0.65, (state.voiceRate || 0.88) - 0.1);
+        utt.pitch = Math.min(1.6, Math.max(1.0, state.voicePitch || 1.3));
+        utt.onend = () => card.classList.remove('speaking');
+        utt.onerror = () => card.classList.remove('speaking');
+        try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(utt); } catch (e) { card.classList.remove('speaking'); }
+      } else {
+        const cleanLat = item.la.replace(/\(.*?\)/g, '').replace(/-/g, ' ');
+        speakSyllableOrWord(cleanLat, {
+          raw: true,
+          allowCustom: false,
+          rate: Math.max(0.65, (state.voiceRate || 0.88) - 0.08),
+          onDone: () => card.classList.remove('speaking')
+        });
+      }
+    };
+
+    window.prevIqroSlide = function () {
+      if (curIqroIdx <= 0) return;
+      playSfx('toengBack');
+      curIqroIdx--;
+      renderCurrentIqroSlide(true);
+    };
+
+    window.nextIqroSlide = function () {
+      if (!curIqroBab) return;
+      if (curIqroIdx < curIqroBab.items.length - 1) {
+        playSfx('toengNext');
+        curIqroIdx++;
+        renderCurrentIqroSlide(true);
+      } else {
+        // Complete Iqro Bab
+        if (!Array.isArray(state.completedIqro)) state.completedIqro = [];
+        const firstTime = !state.completedIqro.includes(curIqroBab.id);
+        const bonus = firstTime ? 15 : 5;
+        if (firstTime) state.completedIqro.push(curIqroBab.id);
+        state.stars += bonus;
+        saveState();
+        updateHeaderAndStats();
+        playSfx('win');
+        launchConfetti();
+        showToast(`MasyaAllah ${state.childName}! ${curIqroBab.title} selesai! Kamu dapat +${bonus} ⭐`, 'trophy');
+        closeIqroLesson();
+      }
     };
 
     /* =====================================================================
