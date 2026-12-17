@@ -1774,7 +1774,7 @@
           <div class="brand-sub">Yuk Belajar Membaca bersama Kaka Annisa!</div>
         </div>
       </div>
-      <button class="nav-btn active" data-tab="map" onclick="switchTab('map')"><span class="nav-ico">🗺️</span> Peta Belajar</button>
+      <button class="nav-btn active" data-tab="map" onclick="switchTab('map')"><span class="nav-ico">🗺️</span> Membaca</button>
       <button class="nav-btn" data-tab="mengaji" onclick="switchTab('mengaji')"><span class="nav-ico">📖</span> Mengaji</button>
       <button class="nav-btn" data-tab="shop" onclick="switchTab('shop')"><span class="nav-ico">🛍️</span> Toko Ikon</button>
       <button class="nav-btn" data-tab="collection" onclick="switchTab('collection')"><span class="nav-ico">🏆</span> Koleksiku</button>
@@ -1798,10 +1798,10 @@
         <div class="iqro-hero">
           <img id="iqroHeroImg" alt="Kaka Annisa Mengaji" />
           <div style="flex:1; min-width:0;">
-            <span class="hero-tagline-pill" style="background:var(--teal);">🕌 MENGAJI IQRO 1 – 6 LENGKAP</span>
+            <span class="hero-tagline-pill" style="background:var(--teal);">🕌 MENGAJI IQRO 1 – 6 • KH. AS'AD HUMAM (AMM YOGYAKARTA)</span>
             <h2 style="margin:2px 0 4px; font-size:20px; font-weight:900;">Yuk Belajar Mengaji bersama Kaka Annisa!</h2>
             <div id="iqroProgressDesc" style="font-size:13px; font-weight:800; color:var(--text-sub);">
-              0 dari 36 bab Iqro selesai • Pilih Jilid 1 sampai 6 di bawah
+              0 dari 196 halaman Iqro 1–6 selesai • Pilih Jilid 1 sampai 6 di bawah
             </div>
           </div>
         </div>
@@ -1970,7 +1970,7 @@
 
   <!-- MOBILE FLOATING BOTTOM NAVIGATION -->
   <nav class="mobile-bottomnav">
-    <button class="mob-nav-btn active" data-tab="map" onclick="switchTab('map')"><span class="ico">🗺️</span><span>Peta</span></button>
+    <button class="mob-nav-btn active" data-tab="map" onclick="switchTab('map')"><span class="ico">🗺️</span><span>Membaca</span></button>
     <button class="mob-nav-btn" data-tab="mengaji" onclick="switchTab('mengaji')"><span class="ico">📖</span><span>Mengaji</span></button>
     <button class="mob-nav-btn" data-tab="shop" onclick="switchTab('shop')"><span class="ico">🛍️</span><span>Toko</span></button>
     <button class="mob-nav-btn" data-tab="collection" onclick="switchTab('collection')"><span class="ico">🏆</span><span>Koleksi</span></button>
@@ -4594,7 +4594,7 @@
       const doneArr = Array.isArray(state.completedIqro) ? state.completedIqro : [];
       const descEl = document.getElementById('iqroProgressDesc');
       if (descEl) {
-        descEl.textContent = `${doneArr.length} dari ${totalPages} halaman Iqro 1–6 selesai • 48 butir latihan pengulangan intensif per halaman (maju, balik, gema & pembeda)!`;
+        descEl.textContent = `${doneArr.length} dari ${totalPages} halaman Iqro 1–6 selesai • 100 butir latihan pengulangan intensif per halaman (maju, balik, gema & pembeda)!`;
       }
 
       const tabsEl = document.getElementById('iqroJilidTabs');
@@ -4804,15 +4804,16 @@
       fLa.style.display = state.iqroShowLatin === false ? 'none' : 'inline-block';
       document.getElementById('iqroFocusRule').textContent = curIqroPage.rule;
 
-      document.getElementById('iqroSheetBadge').textContent = `📖 Iqro ${curIqroVol.jilid} Hal. ${curIqroPage.p} • Latihan terpola (maju • balik • pembeda) • Ketuk huruf untuk bersuara`;
-      document.getElementById('iqroCellCountBadge').textContent = `${curIqroPage.cells.length} Latihan`;
+      const cells100 = getIqroPageCells100(curIqroPage);
+      document.getElementById('iqroSheetBadge').textContent = `📖 Iqro ${curIqroVol.jilid} Hal. ${curIqroPage.p} • 100 Butir Latihan • Ketuk huruf untuk bersuara`;
+      document.getElementById('iqroCellCountBadge').textContent = `${cells100.length} Butir Latihan`;
 
       const grid = document.getElementById('iqroCellsGrid');
       grid.innerHTML = '';
       const hasLongVerse = curIqroPage.cells.some(c => c[0].replace(/[←—•\/]/g, '').trim().length >= 16);
       grid.classList.toggle('single-col', hasLongVerse);
 
-      curIqroPage.cells.forEach((cell, idx) => {
+      cells100.forEach((cell, idx) => {
         const card = document.createElement('div');
         card.className = 'iqro-cell-btn';
         card.dataset.cellIdx = idx;
@@ -4833,6 +4834,12 @@
           speakIqroCell(idx);
         };
         card.appendChild(laDiv);
+
+        const numTag = document.createElement('span');
+        numTag.style.cssText = 'position:absolute;top:5px;left:7px;font-size:9.5px;font-weight:900;color:var(--text-sub);opacity:0.65;direction:ltr;pointer-events:none;';
+        numTag.textContent = '#' + (idx + 1);
+        card.style.position = 'relative';
+        card.appendChild(numTag);
 
         card.onclick = () => speakIqroCell(idx);
         grid.appendChild(card);
@@ -4959,8 +4966,125 @@
       renderCurrentIqroPage(false);
     };
 
-    function normalizeIqroPhonetic(laText) {
-      return String(laText || '')
+    function getIqroPageCells100(pg) {
+      if (!pg) return [];
+      if (pg._cells100 && pg._cells100.length === 100) return pg._cells100;
+      const base = Array.isArray(pg.cells) ? pg.cells.slice() : [];
+      if (base.length >= 100) {
+        pg._cells100 = base.slice(0, 100);
+        return pg._cells100;
+      }
+
+      const sepSet = new Set(['←', '—', '•', '/', '...']);
+      const atomics = [];
+      const seenAt = new Set();
+      base.forEach(c => {
+        const arRaw = String(c[0] || '').trim();
+        const laRaw = String(c[1] || '').trim();
+        if (!arRaw) return;
+        const cleanLa = laRaw.replace(/\(.*?\)/g, '').trim();
+        const subAr = arRaw.split(/\s*(?:•|←|—|\/)\s*/).filter(Boolean);
+        const subLa = cleanLa.split(/\s*(?:•|←|—|\/)\s*/).filter(Boolean);
+        if (subAr.length === subLa.length) {
+          subAr.forEach((sa, i) => {
+            if (!seenAt.has(sa) && sa.length <= 24) {
+              seenAt.add(sa);
+              atomics.push([sa, subLa[i]]);
+            }
+          });
+        } else if (subAr[0] && !seenAt.has(subAr[0])) {
+          seenAt.add(subAr[0]);
+          atomics.push([subAr[0], subLa[0] || cleanLa]);
+        }
+
+        const toksAr = arRaw.split(/\s+/).filter(t => t && !sepSet.has(t));
+        const toksLa = cleanLa.split(/\s*(?:-|—|•|\/|←)\s*/).filter(Boolean);
+        if (toksAr.length === toksLa.length && toksAr.length > 1) {
+          toksAr.forEach((ta, i) => {
+            if (!seenAt.has(ta) && ta.length <= 14) {
+              seenAt.add(ta);
+              atomics.push([ta, toksLa[i]]);
+            }
+          });
+        }
+      });
+
+      const pool = atomics.length ? atomics : base.slice();
+      const out = base.slice();
+      const used = new Set(out.map(c => c[0]));
+      const n = pool.length;
+
+      // Deterministic expansion up to 100 drills per page:
+      // Mix of 2-item, 3-item echo (A B A), reversed (B A), and contrast pairs
+      let round = 0;
+      while (out.length < 100 && n > 0) {
+        let added = 0;
+        for (let i = 0; i < n && out.length < 100; i++) {
+          const a = pool[(i + round) % n];
+          const b = pool[(i * 2 + round + 1) % n];
+          const c = pool[(i * 3 + round + 2) % n];
+          let candAr = '', candLa = '';
+          const mode = (round + i) % 4;
+
+          if (a[0].length <= 6 && b[0].length <= 6 && c[0].length <= 6) {
+            if (mode === 0) {
+              candAr = `${b[0]} ${a[0]} ${c[0]}`;
+              candLa = `${b[1]} - ${a[1]} - ${c[1]}`;
+            } else if (mode === 1) {
+              candAr = `${a[0]} ${c[0]} ${a[0]}`;
+              candLa = `${a[1]} - ${c[1]} - ${a[1]}`;
+            } else if (mode === 2) {
+              candAr = `${c[0]} ${b[0]}`;
+              candLa = `${c[1]} - ${b[1]}`;
+            } else {
+              candAr = `${a[0]} ${b[0]} ${b[0]}`;
+              candLa = `${a[1]} - ${b[1]} - ${b[1]}`;
+            }
+          } else if (a[0].length <= 16 && b[0].length <= 16 && a[0] !== b[0]) {
+            candAr = `${a[0]} • ${b[0]}`;
+            candLa = `${a[1]} • ${b[1]}`;
+          } else {
+            candAr = a[0];
+            candLa = a[1];
+          }
+
+          if (!used.has(candAr) || round >= 4) {
+            used.add(candAr);
+            out.push([candAr, candLa]);
+            added++;
+          }
+        }
+        round++;
+        if (round > 25 && added === 0) {
+          const fallback = pool[out.length % n];
+          out.push([fallback[0], fallback[1]]);
+        }
+      }
+      pg._cells100 = out.slice(0, 100);
+      return pg._cells100;
+    }
+
+    function arabicToLatinFallback(ar) {
+      const s = String(ar || '').trim();
+      if (SINGLE_HIJAIYAH_MAP[s]) return SINGLE_HIJAIYAH_MAP[s];
+      const baseMap = {
+        'ا':'a','أ':'a','إ':'i','آ':'aa','ء':'a','ب':'b','ت':'t','ث':'ts','ج':'j','ح':'h','خ':'kh',
+        'د':'d','ذ':'dz','ر':'r','ز':'z','س':'s','ش':'sy','ص':'sh','ض':'dh','ط':'th','ظ':'zh',
+        'ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','و':'w','ه':'h','ة':'h','ي':'y','ى':'a'
+      };
+      const harMap = { '\u064E':'a', '\u0650':'i', '\u064F':'u', '\u064B':'an', '\u064D':'in', '\u064C':'un', '\u0652':'', '\u0670':'aa' };
+      let res = '';
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (baseMap[ch] !== undefined) res += baseMap[ch];
+        else if (harMap[ch] !== undefined) res += harMap[ch];
+        else if (ch === ' ') res += ' ';
+      }
+      return res.trim() || 'a';
+    }
+
+    function normalizeIqroPhonetic(laText, arFallback) {
+      let txt = String(laText || '')
         .replace(/\(.*?\)/g, '')
         .replace(/[—•←\/]/g, ' ')
         .replace(/\b'a\b/gi, 'a')
@@ -4970,32 +5094,88 @@
         .replace(/\b'ii\b/gi, 'ii')
         .replace(/\b'uu\b/gi, 'uu')
         .replace(/'/g, '')
+        .replace(/-/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+      if (!txt && arFallback) txt = arabicToLatinFallback(arFallback);
+      return txt || 'a';
     }
 
     function speakArabicOrPhonetic(arText, laText, onDone) {
-      const allV = ('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : [];
-      const arVoice = allV.find(v => /^ar([-_]|$)/i.test(v.lang || '') || /arab/i.test(v.name || ''));
-      if (arVoice && 'speechSynthesis' in window && /[\u0600-\u06FF]/.test(arText)) {
-        const cleanAr = arText.split('←')[0].split('—')[0].split('/')[0].split('•')[0].trim();
+      unlockAudio();
+      const cleanAr = String(arText || '').split('←')[0].split('—')[0].split('/')[0].split('•')[0].trim();
+      const cleanLat = normalizeIqroPhonetic(laText, cleanAr);
+      const isShortHijaiyah = !!SINGLE_HIJAIYAH_MAP[cleanAr] || cleanAr.replace(/\s+/g, '').length <= 4;
+
+      const speakPhoneticID = () => {
+        speakSyllableOrWord(cleanLat, {
+          raw: true,
+          allowCustom: false,
+          rate: Math.max(0.68, (state.voiceRate || 0.88) - 0.06),
+          onDone: onDone
+        });
+      };
+
+      // For short single letters / syllables, Indonesian phonetic TTS reads "a, ba, ta, tsa..." reliably on every phone!
+      if (isShortHijaiyah || !('speechSynthesis' in window) || !/[\u0600-\u06FF]/.test(cleanAr)) {
+        speakPhoneticID();
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      const allV = synth.getVoices() || [];
+      const arVoice = allV.find(v => v.localService && (/^ar([-_]|$)/i.test(v.lang || '') || /arab/i.test(v.name || '')))
+        || allV.find(v => /^ar([-_]|$)/i.test(v.lang || '') || /arab/i.test(v.name || ''));
+
+      if (!arVoice) {
+        speakPhoneticID();
+        return;
+      }
+
+      try { synth.cancel(); } catch (e) {}
+      try { synth.resume(); } catch (e) {}
+
+      let started = false;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(startGuard);
+        clearTimeout(endGuard);
+        if (onDone) onDone();
+      };
+
+      const startGuard = setTimeout(() => {
+        if (!started && !finished) {
+          finished = true;
+          clearTimeout(endGuard);
+          speakPhoneticID();
+        }
+      }, 450);
+
+      const endGuard = setTimeout(finish, Math.max(1600, cleanAr.length * 240));
+
+      setTimeout(() => {
+        if (finished) return;
         const utt = new SpeechSynthesisUtterance(cleanAr);
         utt.voice = arVoice;
         utt.lang = arVoice.lang || 'ar-SA';
         utt.rate = Math.max(0.65, (state.voiceRate || 0.88) - 0.1);
         utt.pitch = Math.min(1.6, Math.max(1.0, state.voicePitch || 1.3));
-        utt.onend = () => { if (onDone) onDone(); };
-        utt.onerror = () => { if (onDone) onDone(); };
-        try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(utt); } catch (e) { if (onDone) onDone(); }
-      } else {
-        const cleanLat = normalizeIqroPhonetic(laText);
-        speakSyllableOrWord(cleanLat, {
-          raw: true,
-          allowCustom: false,
-          rate: Math.max(0.65, (state.voiceRate || 0.88) - 0.08),
-          onDone: onDone
-        });
-      }
+        utt.volume = 1.0;
+        window.__annisaIqroUtt = utt;
+        utt.onstart = () => { started = true; clearTimeout(startGuard); };
+        utt.onend = finish;
+        utt.onerror = () => {
+          if (!finished) {
+            finished = true;
+            clearTimeout(startGuard);
+            clearTimeout(endGuard);
+            speakPhoneticID();
+          }
+        };
+        try { synth.speak(utt); } catch (e) { speakPhoneticID(); }
+      }, 45);
     }
 
     window.speakIqroFocus = function () {
@@ -5007,7 +5187,9 @@
 
     window.speakIqroCell = function (idx) {
       stopSpeech();
-      if (!curIqroPage || !curIqroPage.cells[idx]) return;
+      if (!curIqroPage) return;
+      const cells100 = getIqroPageCells100(curIqroPage);
+      if (!cells100[idx]) return;
       const myToken = ++iqroReadToken;
       document.querySelectorAll('.iqro-cell-btn.active-cell').forEach(el => el.classList.remove('active-cell'));
       document.querySelectorAll('.iqro-tok.tok-active').forEach(el => el.classList.remove('tok-active'));
@@ -5016,7 +5198,7 @@
       const mImg = document.getElementById('iqroMascotImg');
       if (mImg) mImg.src = getStickerSrc('sing');
 
-      const cell = curIqroPage.cells[idx];
+      const cell = cells100[idx];
       const tokEls = btn ? Array.from(btn.querySelectorAll('.iqro-tok')) : [];
       const tokens = parseIqroTokens(cell[0], cell[1]).filter(t => t.type === 'tok');
 
@@ -5043,21 +5225,23 @@
 
     window.speakAllIqroCells = function () {
       stopSpeech();
-      if (!curIqroPage || !curIqroPage.cells.length) return;
+      if (!curIqroPage) return;
+      const cells100 = getIqroPageCells100(curIqroPage);
+      if (!cells100.length) return;
       const myToken = ++iqroReadToken;
       let i = 0;
       const runNext = () => {
         if (myToken !== iqroReadToken) return;
         document.querySelectorAll('.iqro-cell-btn.active-cell').forEach(el => el.classList.remove('active-cell'));
         document.querySelectorAll('.iqro-tok.tok-active').forEach(el => el.classList.remove('tok-active'));
-        if (i >= curIqroPage.cells.length) return;
+        if (i >= cells100.length) return;
         const btn = document.querySelector(`.iqro-cell-btn[data-cell-idx="${i}"]`);
         if (btn) {
           btn.classList.add('active-cell');
-          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-        const cell = curIqroPage.cells[i++];
-        speakArabicOrPhonetic(cell[0], cell[1], () => setTimeout(runNext, 180));
+        const cell = cells100[i++];
+        speakArabicOrPhonetic(cell[0], cell[1], () => setTimeout(runNext, 240));
       };
       runNext();
     };
