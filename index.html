@@ -4693,7 +4693,7 @@
       const cBtn = document.createElement('button');
       cBtn.className = 'chest-btn ' + (chestOpened ? 'opened' : (allDone ? 'ready' : 'locked'));
       cBtn.innerHTML = `
-        ${chestSVG(chestOpened, allDone)}
+        ${makeChestSvg(chestOpened ? 'opened' : (allDone ? 'ready' : 'locked'))}
         <span class="chest-tag">${chestOpened ? '✓ Peti Iqro ' + vol.jilid + ' Dibuka' : (allDone ? '🎁 Buka Peti Iqro ' + vol.jilid + ' (+30 ⭐)' : '🔒 Peti Khatam Iqro ' + vol.jilid)}</span>
       `;
       cBtn.onclick = () => handleIqroChestClick(vol.jilid, allDone, chestOpened);
